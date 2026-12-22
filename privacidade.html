@@ -6018,6 +6018,60 @@ Envie o arquivo para o seu repositório do GitHub Pages (ex.: [https://enoquelei
 
 Se for usar o Worker com hash/sal de senha em vez de senha em texto puro ou webhook ativo da Stripe, vale apenas revisar a redação da seção de autenticação antes de subir.
 
+como sera o endereço da pagina
+
+Com base no repositório karaoke-music-pro da conta Enoqueleitte no GitHub, o endereço no GitHub Pages será:
+
+Política de Privacidade (privacidade.html): [https://enoqueleitte.github.io/karaoke-music-pro/privacidade.html](https://enoqueleitte.github.io/karaoke-music-pro/privacidade.html)
+
+Página principal (index.html): [https://enoqueleitte.github.io/karaoke-music-pro/](https://enoqueleitte.github.io/karaoke-music-pro/) (ou [https://enoqueleitte.github.io/karaoke-music-pro/index.html](https://enoqueleitte.github.io/karaoke-music-pro/index.html))
+
+
+image_c1c67f.png
+Repara num detalhe importante no teu repositório: o ficheiro lá está com o nome privacidade.html, enquanto o ficheiro que te enviei antes se chamava politica-de-privacidade.html. Como já tens privacidade.html no GitHub, o URL a colar na Chrome Web Store e no Microsoft Edge Add-ons é mesmo o que termina em /privacidade.html.   
+politica-de-privacidade.html
++ 2
+
+Como confirmar se já está no ar
+Vai a Settings → Pages no repositório karaoke-music-pro e confirma que o Build and deployment está apontado para a branch main (pasta /root).   
+image_c1c67f.png
+
+Abre o link numa janela anónima após o deploy terminar e verifica se carrega sem erro 404.
+
+A captura mostra o ficheiro privacidade.html na raiz do branch main do repositório karaoke-music-pro.   
+image_c1ca28.png
+
+URL da Política de Privacidade (GitHub Pages): [https://enoqueleitte.github.io/karaoke-music-pro/privacidade.html](https://enoqueleitte.github.io/karaoke-music-pro/privacidade.html)   
+image_c1c67f.png
++ 1
+
+Onde usar: cole este endereço no campo de Política de Privacidade da Chrome Web Store e do Microsoft Edge Add-ons (desde que o GitHub Pages esteja ativo para main / /root).
+
+Para confirmar que está público sem precisar de iniciar sessão, abra o link numa janela anónima e verifique se o conteúdo HTML carrega sem 404.
+
+melhorar html porque pagina ta feia
+
+Your HTML file is ready
+
+Ícone do app HTML
+privacidade-v2
+ HTML 
+Refiz o visual da página em privacidade-v2.html para ficar com cara de produto moderno (em vez de um bloco único de texto).
+
+O que mudou no design
+Barra superior fixa com efeito de vidro, botão Copiar link e Imprimir / PDF (com regra @media print limpa)
+
+Tipografia editorial (Outfit + Plus Jakarta Sans) e hero com cartões de metadados
+
+Layout em duas colunas no desktop com sumário lateral fixo e cartões numerados (01 a 07)
+
+Lista de itens com marcadores em destaque e estilo responsivo para celular
+
+Como subir no GitHub
+Renomeie o arquivo para privacidade.html e envie para a raiz da branch main do repositório karaoke-music-pro, mantendo o endereço [https://enoqueleitte.github.io/karaoke-music-pro/privacidade.html](https://enoqueleitte.github.io/karaoke-music-pro/privacidade.html).   
+image_c1c67f.png
++ 1
+
 
 Limite atingido. Redefinido às 19:19
 Limite atingido · Redefinido às 19:19
@@ -6038,306 +6092,593 @@ Analisando
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Política de Privacidade — Karaokê Music Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070d1b;
-      --card: #0f172a;
-      --card-2: #141f38;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --accent: #38bdf8;
-      --accent-2: #d946ef;
+      --bg-0: #050914;
+      --bg-1: #0b1224;
+      --surface: rgba(15, 23, 42, 0.78);
+      --surface-strong: rgba(17, 27, 51, 0.94);
+      --border: rgba(125, 211, 252, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.38);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --violet: #c084fc;
+      --pink: #f472b6;
       --gold: #facc15;
-      --border: rgba(56, 189, 248, 0.25);
+      --emerald: #34d399;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.65);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.16), transparent 40%),
-        radial-gradient(circle at 85% 0%, rgba(217, 70, 239, 0.14), transparent 42%),
-        var(--bg);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-0);
       color: var(--text);
-      line-height: 1.65;
-      padding: 32px 18px 64px;
+      line-height: 1.72;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
     }
 
-    .container {
-      max-width: 900px;
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 65% 45% at 12% 8%, rgba(56, 189, 248, 0.18), transparent 60%),
+        radial-gradient(ellipse 55% 45% at 88% 12%, rgba(192, 132, 252, 0.16), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 50% 95%, rgba(244, 114, 182, 0.09), transparent 65%);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(5, 9, 20, 0.72);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
       margin: 0 auto;
-    }
-
-    header.hero {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 27, 75, 0.92));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px 28px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      margin-bottom: 24px;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: var(--gold);
-      background: rgba(250, 204, 21, 0.12);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-size: clamp(28px, 4vw, 38px);
-      line-height: 1.2;
-      margin-bottom: 10px;
-      background: linear-gradient(90deg, #ffffff, #7dd3fc, #f0abfc);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 15px;
-      margin-bottom: 18px;
-    }
-
-    .meta {
+      padding: 14px 22px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 13px;
-      color: var(--muted);
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    .meta span {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 6px 12px;
-      border-radius: 10px;
-    }
-
-    nav.toc {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 22px;
-      margin-bottom: 24px;
-    }
-
-    nav.toc strong {
-      display: block;
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    nav.toc ul {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 8px 16px;
-    }
-
-    nav.toc a {
-      color: var(--muted);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       text-decoration: none;
-      font-size: 14px;
+      color: var(--text);
+      font-family: "Outfit", sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
     }
 
-    nav.toc a:hover {
-      color: var(--accent);
-      text-decoration: underline;
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #050914;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
     }
 
-    section {
-      background: var(--card);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 18px;
-      padding: 26px 26px;
-      margin-bottom: 18px;
-    }
-
-    h2 {
-      font-size: 20px;
-      color: #ffffff;
-      margin-bottom: 12px;
+    .topbar-actions {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    h2::before {
-      content: "";
-      width: 5px;
-      height: 20px;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
       border-radius: 999px;
-      background: linear-gradient(180deg, var(--accent), var(--accent-2));
-      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
     }
 
-    p {
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #050914;
+      border: none;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 36px 22px 84px;
+    }
+
+    .hero {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 42px 38px;
+      background:
+        linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(24, 20, 62, 0.85));
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -90px;
+      right: -90px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 114, 182, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.32);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: "Outfit", sans-serif;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+      background: linear-gradient(95deg, #ffffff 0%, #bae6fd 48%, #f5d0fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
       color: var(--muted);
+      font-size: 16px;
+      max-width: 68ch;
+      margin-bottom: 24px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .meta-card {
+      background: rgba(5, 9, 20, 0.52);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: var(--radius-sm);
+      padding: 12px 15px;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .meta-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .meta-value a { color: var(--text); text-decoration: none; border-bottom: 1px dashed rgba(56, 189, 248, 0.6); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 255px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .sidebar-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
       margin-bottom: 12px;
-      font-size: 15px;
     }
 
-    p:last-child {
-      margin-bottom: 0;
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    ul.clean {
-      padding-left: 20px;
+    .toc-list a {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 10px;
       color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a:hover {
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--text);
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px 30px;
+      transition: border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .num {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-family: "Outfit", sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      color: #050914;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-family: "Outfit", sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 15px;
       margin-bottom: 12px;
     }
 
-    ul.clean li {
-      margin-bottom: 8px;
-      font-size: 15px;
+    .card p:last-child { margin-bottom: 0; }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
     }
+
+    .feature-list li {
+      position: relative;
+      padding: 13px 16px 13px 40px;
+      border-radius: var(--radius-sm);
+      background: rgba(5, 9, 20, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .feature-list li::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      top: 20px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.7);
+    }
+
+    .feature-list strong { color: var(--text); }
 
     .callout {
-      background: var(--card-2);
-      border-left: 4px solid var(--accent);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-top: 12px;
+      margin-top: 16px;
+      padding: 15px 18px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.12), rgba(192, 132, 252, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.32);
       color: var(--text);
       font-size: 14px;
     }
 
-    a {
-      color: var(--accent);
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #bae6fd;
     }
 
+    a.inline-link { color: var(--cyan); text-decoration: none; border-bottom: 1px solid rgba(56, 189, 248, 0.4); }
+    a.inline-link:hover { border-bottom-color: var(--cyan); }
+
     footer {
-      text-align: center;
+      margin-top: 44px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
       color: var(--muted);
-      font-size: 13px;
-      margin-top: 28px;
-      opacity: 0.85;
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .hero { padding: 30px 24px; }
+      .card { padding: 22px 20px; }
+    }
+
+    @media print {
+      .topbar, .ambient, .sidebar, .btn { display: none !important; }
+      body { background: #fff; color: #111827; }
+      .card, .hero { background: #fff; border: 1px solid #d1d5db; box-shadow: none; color: #111827; }
+      h1, h2, .card p, .feature-list li, .meta-value { color: #111827; -webkit-text-fill-color: #111827; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="hero">
-      <div class="badge">Documento Legal • Extensão de Navegador</div>
-      <h1>Política de Privacidade</h1>
-      <p class="subtitle">
-        Extensão <strong>Karaokê Music Pro</strong> (compatível com Google Chrome e Microsoft Edge — Manifest V3).
-      </p>
-      <div class="meta">
-        <span><strong>Responsável:</strong> Enoque Paulino Leite</span>
-        <span><strong>Contato:</strong> <a href="mailto:enoque.paulino.leite@gmail.com">enoque.paulino.leite@gmail.com</a></span>
-        <span><strong>Última atualização:</strong> 22 de dezembro de 2026</span>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12" />
+            <path d="M8 11a4 4 0 0 0 8 0" />
+            <path d="M12 19v2" />
+            <path d="M8 21h8" />
+          </svg>
+        </span>
+        <span>Karaokê Music Pro</span>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" class="btn" id="copy-link-btn">Copiar link</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Imprimir / PDF</button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <nav class="toc" aria-label="Sumário">
-      <strong>Sumário</strong>
-      <ul>
-        <li><a href="#sec-1">1. Escopo e conformidade</a></li>
-        <li><a href="#sec-2">2. Dados tratados e finalidades</a></li>
-        <li><a href="#sec-3">3. Microfone e processamento de áudio</a></li>
-        <li><a href="#sec-4">4. Serviços de terceiros</a></li>
-        <li><a href="#sec-5">5. Armazenamento e retenção</a></li>
-        <li><a href="#sec-6">6. Direitos do titular (LGPD)</a></li>
-        <li><a href="#sec-7">7. Segurança e alterações</a></li>
-      </ul>
-    </nav>
-
-    <section id="sec-1">
-      <h2>1. Escopo e conformidade</h2>
+  <main class="wrap" id="top">
+    <section class="hero">
+      <div class="pill">Política de Privacidade • Manifest V3</div>
+      <h1>Sua privacidade no palco, sem surpresas.</h1>
       <p>
-        Esta Política de Privacidade descreve como a extensão <strong>Karaokê Music Pro</strong> lida com informações
-        quando utilizada no YouTube em navegadores baseados em Chromium (como Google Chrome e Microsoft Edge).
+        Documento oficial da extensão <strong>Karaokê Music Pro</strong> (Chrome e Edge), explicando de forma clara
+        quais dados são usados, o que fica no seu navegador e como exercer seus direitos sob a LGPD.
       </p>
-      <p>
-        O tratamento de dados observa, no que couber, a Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018)
-        e as diretrizes de privacidade das lojas de extensões.
-      </p>
-    </section>
-
-    <section id="sec-2">
-      <h2>2. Dados tratados e finalidades</h2>
-      <ul class="clean">
-        <li><strong>Preferências e desempenho locais:</strong> tema visual, opacidade, deslocamento de sincronia por vídeo, estado do modo Playback, apelido/nome do cantor, última pontuação e recorde local.</li>
-        <li><strong>Autenticação e licença (Pro / Cortesia):</strong> endereço de e-mail e credenciais/tokens enviados à API de validação para verificar acesso ativo, assinatura ou cortesia vitalícia.</li>
-        <li><strong>Metadados da faixa em reprodução:</strong> título do vídeo e duração aproximada usados exclusivamente para localizar letras sincronizadas.</li>
-      </ul>
-      <div class="callout">
-        A extensão <strong>não</strong> vende dados pessoais, <strong>não</strong> exibe anúncios comportamentais próprios e <strong>não</strong> rastreia seu histórico de navegação fora das funções solicitadas por você.
+      <div class="meta-grid">
+        <div class="meta-card">
+          <span class="meta-label">Responsável</span>
+          <span class="meta-value">Enoque Paulino Leite</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Contato</span>
+          <span class="meta-value"><a href="mailto:enoque.paulino.leite@gmail.com">enoque.paulino.leite@gmail.com</a></span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Atualização</span>
+          <span class="meta-value">22 de dezembro de 2026</span>
+        </div>
       </div>
     </section>
 
-    <section id="sec-3">
-      <h2>3. Microfone e processamento de áudio</h2>
-      <p>
-        Quando você ativa o recurso de microfone, o navegador solicita permissão explícita. O sinal de áudio é analisado
-        <strong>localmente em tempo real</strong> para calcular nível de voz, combos e pontuação arcade.
-      </p>
-      <p>
-        Gravações contínuas de voz não são enviadas nem armazenadas em servidores do desenvolvedor pela extensão.
-      </p>
-    </section>
+    <div class="layout">
+      <aside class="sidebar" aria-label="Navegação">
+        <div class="sidebar-title">Seções</div>
+        <ul class="toc-list">
+          <li><a href="#sec-1">01. Escopo e LGPD</a></li>
+          <li><a href="#sec-2">02. Dados tratados</a></li>
+          <li><a href="#sec-3">03. Microfone e áudio</a></li>
+          <li><a href="#sec-4">04. Serviços de terceiros</a></li>
+          <li><a href="#sec-5">05. Armazenamento</a></li>
+          <li><a href="#sec-6">06. Seus direitos</a></li>
+          <li><a href="#sec-7">07. Segurança</a></li>
+        </ul>
+      </aside>
 
-    <section id="sec-4">
-      <h2>4. Serviços de terceiros</h2>
-      <ul class="clean">
-        <li><strong>LRCLIB:</strong> consulta pública de letras sincronizadas com base nos metadados da música reproduzida.</li>
-        <li><strong>Cloudflare Workers &amp; KV:</strong> infraestrutura utilizada para autenticação, controle de acesso/cortesia e respostas da API da extensão.</li>
-        <li><strong>Stripe (quando aplicável):</strong> processamento de pagamentos e assinaturas sujeito às políticas próprias da plataforma.</li>
-        <li><strong>YouTube / Chrome Web Store / Microsoft Edge Add-ons:</strong> plataformas hospedeiras regidas por seus respectivos termos e políticas de privacidade.</li>
-      </ul>
-    </section>
+      <div class="content">
+        <article class="card" id="sec-1">
+          <div class="card-head">
+            <span class="num">01</span>
+            <h2>Escopo e conformidade</h2>
+          </div>
+          <p>
+            Esta Política de Privacidade aplica-se à extensão <strong>Karaokê Music Pro</strong> em navegadores baseados
+            em Chromium (Google Chrome e Microsoft Edge) durante a reprodução de vídeos no YouTube.
+          </p>
+          <p>
+            O tratamento segue, no que couber, a Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018)
+            e as diretrizes das lojas oficiais.
+          </p>
+        </article>
 
-    <section id="sec-5">
-      <h2>5. Armazenamento e retenção</h2>
-      <p>
-        Configurações e pontuações ficam gravadas no armazenamento local do navegador (<code>chrome.storage.local</code>)
-        até que você altere os ajustes, limpe os dados da extensão ou a desinstale.
-      </p>
-      <p>
-        Registros de conta ou cortesia no backend permanecem apenas pelo tempo necessário para manter a validação do
-        acesso ou cumprir obrigações legais.
-      </p>
-    </section>
+        <article class="card" id="sec-2">
+          <div class="card-head">
+            <span class="num">02</span>
+            <h2>Dados tratados e finalidades</h2>
+          </div>
+          <ul class="feature-list">
+            <li><strong>Preferências e placar local:</strong> tema, opacidade, deslocamento de sincronia por vídeo, estado do Playback, nome do cantor, última pontuação e recorde.</li>
+            <li><strong>Autenticação e licença:</strong> e-mail e credenciais/tokens enviados à API para validar assinatura ativa ou cortesia vitalícia.</li>
+            <li><strong>Metadados da faixa:</strong> título e duração aproximada usados exclusivamente para buscar letras sincronizadas.</li>
+          </ul>
+          <div class="callout">
+            Não vendemos dados pessoais, não exibimos anúncios comportamentais próprios e não monitoramos seu histórico fora das funções ativadas por você.
+          </div>
+        </article>
 
-    <section id="sec-6">
-      <h2>6. Direitos do titular (LGPD)</h2>
-      <p>
-        Você pode solicitar confirmação de tratamento, acesso, correção, revogação de consentimento ou exclusão de
-        dados vinculados à sua conta entrando em contato pelo e-mail
-        <a href="mailto:enoque.paulino.leite@gmail.com">enoque.paulino.leite@gmail.com</a>.
-      </p>
-    </section>
+        <article class="card" id="sec-3">
+          <div class="card-head">
+            <span class="num">03</span>
+            <h2>Microfone e processamento de áudio</h2>
+          </div>
+          <p>
+            O acesso ao microfone ocorre apenas mediante permissão explícita do navegador. A análise de volume e ritmo é
+            feita <strong>localmente em tempo real</strong> para calcular combos e pontuação.
+          </p>
+          <p>
+            A extensão não grava nem envia transmissões contínuas da sua voz para servidores do desenvolvedor.
+          </p>
+        </article>
 
-    <section id="sec-7">
-      <h2>7. Segurança e alterações</h2>
-      <p>
-        As comunicações com serviços remotos utilizam HTTPS. Esta política pode ser atualizada para refletir melhorias
-        técnicas ou exigências regulatórias, sempre com a data da última revisão indicada no topo desta página.
-      </p>
-    </section>
+        <article class="card" id="sec-4">
+          <div class="card-head">
+            <span class="num">04</span>
+            <h2>Serviços de terceiros</h2>
+          </div>
+          <ul class="feature-list">
+            <li><strong>LRCLIB:</strong> consulta pública de letras sincronizadas a partir dos metadados da música.</li>
+            <li><strong>Cloudflare Workers &amp; KV:</strong> autenticação, controle de acesso/cortesia e respostas da API.</li>
+            <li><strong>Stripe (quando aplicável):</strong> cobranças e assinaturas regidas pela própria Stripe.</li>
+            <li><strong>YouTube, Chrome Web Store e Edge Add-ons:</strong> sujeitos às políticas de cada plataforma.</li>
+          </ul>
+        </article>
+
+        <article class="card" id="sec-5">
+          <div class="card-head">
+            <span class="num">05</span>
+            <h2>Armazenamento e retenção</h2>
+          </div>
+          <p>
+            Ajustes e recordes permanecem em <code>chrome.storage.local</code> até você alterá-los, limpar os dados da
+            extensão ou desinstalá-la. Registros de conta ou cortesia no backend ficam apenas pelo tempo necessário para
+            manter o acesso ou cumprir obrigações legais.
+          </p>
+        </article>
+
+        <article class="card" id="sec-6">
+          <div class="card-head">
+            <span class="num">06</span>
+            <h2>Direitos do titular (LGPD)</h2>
+          </div>
+          <p>
+            Para solicitar confirmação, acesso, correção, revogação ou exclusão de dados vinculados à conta, escreva para
+            <a class="inline-link" href="mailto:enoque.paulino.leite@gmail.com">enoque.paulino.leite@gmail.com</a>.
+          </p>
+        </article>
+
+        <article class="card" id="sec-7">
+          <div class="card-head">
+            <span class="num">07</span>
+            <h2>Segurança e alterações</h2>
+          </div>
+          <p>
+            As conexões remotas usam HTTPS. Atualizações deste texto serão publicadas nesta mesma página com a data
+            de revisão renovada.
+          </p>
+        </article>
+      </div>
+    </div>
 
     <footer>
-      Karaokê Music Pro • Política de Privacidade • <a href="mailto:enoque.paulino.leite@gmail.com">enoque.paulino.leite@gmail.com</a>
+      <span>Karaokê Music Pro • Política de Privacidade</span>
+      <span><a class="inline-link" href="mailto:enoque.paulino.leite@gmail.com">enoque.paulino.leite@gmail.com</a></span>
     </footer>
-  </div>
+  </main>
+
+  <script>
+    const btn = document.getElementById("copy-link-btn");
+    btn?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        const prev = btn.textContent;
+        btn.textContent = "Copiado!";
+        setTimeout(() => { btn.textContent = prev; }, 1800);
+      } catch (_) {}
+    });
+  </script>
 </body>
 </html>
-politica-de-privacidade.html
-Exibindo politica-de-privacidade.html.
+privacidade-v2.html
+Exibindo privacidade-v2.html.
