@@ -443,11 +443,12 @@
 
   <main class="wrap" id="top">
     <section class="hero">
-      <div class="pill">Política de Privacidade • Manifest V3</div>
+      <div class="pill">Política de Privacidade • Manifest V3 • v11.3.0</div>
       <h1>Sua privacidade no palco, sem surpresas.</h1>
       <p>
         Documento oficial da extensão <strong>Karaokê Music Pro</strong> (Chrome e Edge), explicando de forma clara
-        quais dados são usados, o que fica no seu navegador e como exercer seus direitos sob a LGPD.
+        quais dados são usados, o que fica no seu navegador, como funciona o Modo Palco via QR Code e como exercer
+        seus direitos sob a LGPD.
       </p>
       <div class="meta-grid">
         <div class="meta-card">
@@ -460,7 +461,7 @@
         </div>
         <div class="meta-card">
           <span class="meta-label">Atualização</span>
-          <span class="meta-value">22 de dezembro de 2026</span>
+          <span class="meta-value">28 de dezembro de 2026</span>
         </div>
       </div>
     </section>
@@ -471,11 +472,12 @@
         <ul class="toc-list">
           <li><a href="#sec-1">01. Escopo e LGPD</a></li>
           <li><a href="#sec-2">02. Dados tratados</a></li>
-          <li><a href="#sec-3">03. Microfone e áudio</a></li>
+          <li><a href="#sec-3">03. Microfone e áudio local</a></li>
           <li><a href="#sec-4">04. Serviços de terceiros</a></li>
-          <li><a href="#sec-5">05. Armazenamento</a></li>
-          <li><a href="#sec-6">06. Seus direitos</a></li>
-          <li><a href="#sec-7">07. Segurança</a></li>
+          <li><a href="#sec-5">05. Armazenamento e retenção</a></li>
+          <li><a href="#sec-6">06. Seus direitos (LGPD)</a></li>
+          <li><a href="#sec-7">07. Segurança e alterações</a></li>
+          <li><a href="#sec-8">08. Direitos autorais</a></li>
         </ul>
       </aside>
 
@@ -487,7 +489,8 @@
           </div>
           <p>
             Esta Política de Privacidade aplica-se à extensão <strong>Karaokê Music Pro</strong> em navegadores baseados
-            em Chromium (Google Chrome e Microsoft Edge) durante a reprodução de vídeos no YouTube.
+            em Chromium (Google Chrome e Microsoft Edge) durante a reprodução de vídeos no YouTube, bem como à página
+            complementar de interação via QR Code (<strong>Palco Interativo</strong>).
           </p>
           <p>
             O tratamento segue, no que couber, a Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018)
@@ -501,9 +504,10 @@
             <h2>Dados tratados e finalidades</h2>
           </div>
           <ul class="feature-list">
-            <li><strong>Preferências e placar local:</strong> tema, opacidade, deslocamento de sincronia por vídeo, estado do Playback, nome do cantor, última pontuação e recorde.</li>
+            <li><strong>Preferências, áudio e placar local:</strong> tema, opacidade, deslocamento de sincronia por vídeo (<code>videoOffsets</code>), estado do Playback, tom (<code>pitch</code>), velocidade, modo dueto, fila de músicas, posição do widget QR Code, nome do cantor, última pontuação e recorde.</li>
             <li><strong>Autenticação e licença:</strong> e-mail e credenciais/tokens enviados à API para validar assinatura ativa ou cortesia vitalícia.</li>
-            <li><strong>Metadados da faixa:</strong> título e duração aproximada usados exclusivamente para buscar letras sincronizadas.</li>
+            <li><strong>Metadados da faixa e .LRC do usuário:</strong> título e duração aproximada usados exclusivamente para buscar letras sincronizadas (inclusive via busca manual), além de arquivos ou textos <code>.LRC</code> carregados localmente pelo próprio usuário.</li>
+            <li><strong>Modo Palco Interativo (QR Code):</strong> identificador temporário da sala (<code>stageRoomId</code>), apelido/nome informado voluntariamente pelo convidado, reações (emojis), notas/votos e ID do vídeo enviado para a fila.</li>
           </ul>
           <div class="callout">
             Não vendemos dados pessoais, não exibimos anúncios comportamentais próprios e não monitoramos seu histórico fora das funções ativadas por você.
@@ -513,14 +517,17 @@
         <article class="card" id="sec-3">
           <div class="card-head">
             <span class="num">03</span>
-            <h2>Microfone e processamento de áudio</h2>
+            <h2>Microfone e processamento de áudio local</h2>
           </div>
           <p>
             O acesso ao microfone ocorre apenas mediante permissão explícita do navegador. A análise de volume e ritmo é
-            feita <strong>localmente em tempo real</strong> para calcular combos e pontuação.
+            feita <strong>exclusivamente em tempo real e localmente no dispositivo</strong> para calcular combos, feedback
+            visual, pontuação e monitoramento opcional no alto-falante/fone.
           </p>
           <p>
-            A extensão não grava nem envia transmissões contínuas da sua voz para servidores do desenvolvedor.
+            O ajuste de tom (<em>pitch</em> via <code>AudioWorklet</code>), a velocidade de reprodução e a atenuação
+            vocal (cancelamento de fase e filtros de médios) também ocorrem integralmente no navegador. A extensão não
+            grava nem envia transmissões contínuas da sua voz ou do áudio do vídeo para servidores do desenvolvedor.
           </p>
         </article>
 
@@ -530,8 +537,9 @@
             <h2>Serviços de terceiros</h2>
           </div>
           <ul class="feature-list">
-            <li><strong>LRCLIB:</strong> consulta pública de letras sincronizadas a partir dos metadados da música.</li>
-            <li><strong>Cloudflare Workers &amp; KV:</strong> autenticação, controle de acesso/cortesia e respostas da API.</li>
+            <li><strong>LRCLIB:</strong> consulta pública (automática ou manual) de letras sincronizadas a partir dos metadados da música ou termo digitado pelo usuário.</li>
+            <li><strong>QR Server (<code>api.qrserver.com</code>):</strong> geração da imagem do QR Code do Modo Palco contendo apenas o link temporário da sala.</li>
+            <li><strong>Cloudflare Workers &amp; KV:</strong> autenticação, controle de acesso/cortesia, respostas da API e intermediação temporária dos eventos do Modo Palco (reações, votos e fila).</li>
             <li><strong>Stripe (quando aplicável):</strong> cobranças e assinaturas regidas pela própria Stripe.</li>
             <li><strong>YouTube, Chrome Web Store e Edge Add-ons:</strong> sujeitos às políticas de cada plataforma.</li>
           </ul>
@@ -543,9 +551,13 @@
             <h2>Armazenamento e retenção</h2>
           </div>
           <p>
-            Ajustes e recordes permanecem em <code>chrome.storage.local</code> até você alterá-los, limpar os dados da
-            extensão ou desinstalá-la. Registros de conta ou cortesia no backend ficam apenas pelo tempo necessário para
-            manter o acesso ou cumprir obrigações legais.
+            Ajustes, sincronias por vídeo, fila de músicas, posição do QR Code, modo de pontuação e recordes permanecem
+            em <code>chrome.storage.local</code> até você alterá-los, limpar os dados da extensão ou desinstalá-la.
+          </p>
+          <p>
+            Registros de conta ou cortesia no backend ficam apenas pelo tempo necessário para manter o acesso ou cumprir
+            obrigações legais. Eventos do Modo Palco (reações, votos e músicas enviadas via QR Code) são transitórios e
+            usados apenas durante a sessão da sala.
           </p>
         </article>
 
@@ -568,6 +580,24 @@
           <p>
             As conexões remotas usam HTTPS. Atualizações deste texto serão publicadas nesta mesma página com a data
             de revisão renovada.
+          </p>
+        </article>
+
+        <article class="card" id="sec-8">
+          <div class="card-head">
+            <span class="num">08</span>
+            <h2>Direitos autorais e propriedade intelectual</h2>
+          </div>
+          <p>
+            O <strong>Karaokê Music Pro</strong> é uma ferramenta de interface e processamento de áudio local no
+            navegador. A extensão <strong>não hospeda, não armazena, não reproduz de servidores próprios e não realiza
+            download</strong> de músicas, vídeos ou fonogramas protegidos.
+          </p>
+          <p>
+            Os vídeos são reproduzidos diretamente pela plataforma oficial do YouTube, e as letras exibidas provêm de
+            fontes públicas de terceiros (<strong>LRCLIB</strong>), das legendas nativas do próprio vídeo ou de
+            arquivos <code>.LRC</code> fornecidos localmente pelo usuário. Todos os direitos sobre músicas, vídeos e
+            letras pertencem aos seus respectivos autores, detentores e plataformas.
           </p>
         </article>
       </div>
