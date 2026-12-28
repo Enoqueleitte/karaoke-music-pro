@@ -15,42 +15,87 @@
       display: flex;
       justify-content: center;
     }
-    .app { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 14px; }
+    .app { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 14px; padding-bottom: 28px; }
     .header {
-      text-align: center; padding: 14px; border-radius: 16px;
-      background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.45);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      text-align: center; padding: 16px 14px; border-radius: 18px;
+      background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.5);
     }
-    .brand { font-size: 20px; font-weight: 900; color: #f8fafc; }
+    .logo-wrap { display: flex; justify-content: center; margin-bottom: 8px; }
+    .logo-img {
+      width: 68px; height: 68px; object-fit: cover; border-radius: 16px;
+      border: 2px solid rgba(56, 189, 248, 0.55);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
+      background: #0f172a;
+    }
+    .brand { font-size: 21px; font-weight: 900; color: #f8fafc; letter-spacing: -0.02em; }
     .brand span { color: #38bdf8; }
     .badge {
-      display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px;
+      display: inline-block; margin-top: 6px; padding: 4px 12px; border-radius: 999px;
       font-size: 11px; font-weight: 800; color: #0b1120;
       background: linear-gradient(90deg, #38bdf8, #d946ef);
     }
-    .room-id { font-size: 11px; color: #94a3b8; margin-top: 6px; }
+    .room-id { font-size: 11.5px; color: #94a3b8; margin-top: 6px; }
     .card {
-      background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.28);
     }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .card h2 { font-size: 13px; color: #7dd3fc; letter-spacing: 0.5px; text-transform: uppercase; }
     input[type="text"] {
       width: 100%; padding: 12px; border-radius: 10px;
-      border: 1px solid rgba(56, 189, 248, 0.35); background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.35); background: #0b1224;
       color: #fff; font-size: 14px; outline: none;
     }
-    input[type="text"]:focus { border-color: #38bdf8; }
+    input[type="text"]:focus { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2); }
+    .row { display: flex; gap: 8px; }
+    .row input[type="text"] { flex: 1; }
     .btn {
-      width: 100%; padding: 13px; border: none; border-radius: 12px;
+      width: 100%; padding: 12px 14px; border: none; border-radius: 12px;
       font-size: 14px; font-weight: 800; cursor: pointer; transition: transform 0.1s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn:active { transform: scale(0.97); }
+    .btn-sm { width: auto; padding: 10px 14px; font-size: 13px; white-space: nowrap; }
     .btn-primary { background: linear-gradient(90deg, #06b6d4, #3b82f6); color: #0b1120; }
     .btn-gold { background: linear-gradient(90deg, #facc15, #f59e0b); color: #0b1120; }
+    .btn-ghost {
+      background: rgba(30, 41, 59, 0.9); color: #e2e8f0;
+      border: 1px solid rgba(56, 189, 248, 0.35); font-size: 12.5px; padding: 10px 12px;
+    }
+    .btn-combo {
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      border: 1px solid rgba(250, 204, 21, 0.4); background: rgba(250, 204, 21, 0.12);
+      color: #fde047; cursor: pointer;
+    }
+    .btn-combo.active {
+      background: linear-gradient(90deg, #facc15, #f97316); color: #0b1120;
+      border-color: transparent; box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
+    }
+    .combo-banner {
+      display: none; align-items: center; justify-content: space-between;
+      padding: 8px 12px; border-radius: 10px;
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.18), rgba(236, 72, 153, 0.18));
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      font-size: 12.5px; font-weight: 800; color: #fef08a;
+    }
+    .combo-banner.show { display: flex; }
+    .preview-box {
+      display: none; align-items: center; gap: 10px; padding: 8px;
+      border-radius: 12px; background: rgba(11, 18, 36, 0.95);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+    }
+    .preview-box.show { display: flex; }
+    .preview-thumb { width: 84px; height: 48px; object-fit: cover; border-radius: 8px; background: #1e293b; flex-shrink: 0; }
+    .preview-meta { flex: 1; min-width: 0; }
+    .preview-title { font-size: 12.5px; font-weight: 700; color: #4ade80; }
+    .preview-sub { font-size: 11px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .helper { font-size: 11.5px; color: #94a3b8; line-height: 1.45; }
     .reactions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .btn-react {
       padding: 12px 6px; border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.35);
-      background: rgba(30, 41, 59, 0.85); color: #fff; font-size: 12px; font-weight: 700;
+      background: rgba(30, 41, 59, 0.85); color: #fff; font-size: 11.5px; font-weight: 700;
       display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
     }
     .btn-react span.emoji { font-size: 24px; }
@@ -63,6 +108,7 @@
       background: rgba(15, 23, 42, 0.96); border: 1px solid #4ade80; color: #4ade80;
       padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
       opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 99;
+      text-align: center; max-width: 90vw;
     }
     .toast.show { opacity: 1; }
   </style>
@@ -70,6 +116,14 @@
 <body>
   <div class="app">
     <div class="header">
+      <div class="logo-wrap">
+        <img
+          src="https://i.imgur.com/ojtbf24.png"
+          alt="Karaokê Music Pro"
+          class="logo-img"
+          onerror="this.style.display='none'"
+        />
+      </div>
       <div class="brand">Karaokê Music <span>Pro</span></div>
       <div class="badge">🎤 PALCO INTERATIVO AO VIVO</div>
       <div class="room-id" id="room-label">Conectando à sessão...</div>
@@ -82,28 +136,58 @@
 
     <div class="card">
       <h2>2. Pedir Música na Fila</h2>
-      <input type="text" id="song-query" placeholder="Link do YouTube ou nome da música" />
-      <button class="btn btn-primary" id="btn-add-queue">➕ Enviar para a Fila do Palco</button>
+
+      <div class="row">
+        <input type="text" id="song-query" placeholder="Cole o link do YouTube ou nome da música" />
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-paste-link">📋 Colar</button>
+      </div>
+
+      <div class="preview-box" id="video-preview">
+        <img class="preview-thumb" id="preview-thumb" src="" alt="" />
+        <div class="preview-meta">
+          <div class="preview-title">✓ Vídeo do YouTube reconhecido</div>
+          <div class="preview-sub" id="preview-url"></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <button type="button" class="btn btn-ghost" id="btn-search-yt">🔎 Buscar no YouTube</button>
+        <button type="button" class="btn btn-primary" id="btn-add-queue">➕ Enviar p/ Fila</button>
+      </div>
+
+      <div class="helper">
+        Toque em <strong>Buscar no YouTube</strong>, escolha o vídeo, copie o link (<em>Compartilhar → Copiar link</em>) e volte aqui para colar — o vídeo será reconhecido na hora.
+      </div>
     </div>
 
     <div class="card">
-      <h2>3. Dar Nota ao Cantor (Modo Palco)</h2>
+      <div class="card-head">
+        <h2>3. Dar Nota ao Cantor</h2>
+        <button type="button" class="btn-combo active" id="btn-combo-toggle">🔥 COMBO ON</button>
+      </div>
+      <div class="combo-banner show" id="combo-banner">
+        <span>⚡ Multiplicador atual: <strong id="combo-mult-label">x1</strong></span>
+        <span id="combo-streak-label">0 seguidos</span>
+      </div>
       <div class="score-row">
         <input type="range" id="score-slider" min="0" max="100" value="90" />
         <div class="score-val" id="score-val">90</div>
       </div>
-      <button class="btn btn-gold" id="btn-send-score">⭐ Enviar Nota Agora</button>
+      <button type="button" class="btn btn-gold" id="btn-send-score">⭐ Enviar Nota Agora</button>
     </div>
 
     <div class="card">
       <h2>4. Reações do Público</h2>
       <div class="reactions-grid">
-        <button class="btn-react" data-react="👏" data-label="Aplausos"><span class="emoji">👏</span>Aplausos</button>
-        <button class="btn-react" data-react="🔥" data-label="Fogo!"><span class="emoji">🔥</span>Fogo!</button>
-        <button class="btn-react" data-react="😍" data-label="Amei"><span class="emoji">😍</span>Amei</button>
-        <button class="btn-react" data-react="😂" data-label="Risos"><span class="emoji">😂</span>Risos</button>
-        <button class="btn-react" data-react="🎉" data-label="Show!"><span class="emoji">🎉</span>Show!</button>
-        <button class="btn-react" data-react="💯" data-label="Nota 100"><span class="emoji">💯</span>100!</button>
+        <button type="button" class="btn-react" data-react="👏" data-label="Aplausos"><span class="emoji">👏</span>Aplausos</button>
+        <button type="button" class="btn-react" data-react="🔥" data-label="Mandou bem!"><span class="emoji">🔥</span>Mandou bem!</button>
+        <button type="button" class="btn-react" data-react="😍" data-label="Amei"><span class="emoji">😍</span>Amei</button>
+        <button type="button" class="btn-react" data-react="😂" data-label="Risos"><span class="emoji">😂</span>Risos</button>
+        <button type="button" class="btn-react" data-react="🎉" data-label="Show!"><span class="emoji">🎉</span>Show!</button>
+        <button type="button" class="btn-react" data-react="💯" data-label="Nota 100"><span class="emoji">💯</span>100!</button>
+        <button type="button" class="btn-react" data-react="😅" data-label="Tenta de novo"><span class="emoji">😅</span>Tenta de novo</button>
+        <button type="button" class="btn-react" data-react="🤦" data-label="Desafinou"><span class="emoji">🤦</span>Desafinou</button>
+        <button type="button" class="btn-react" data-react="🍅" data-label="Ruim!"><span class="emoji">🍅</span>Ruim!</button>
       </div>
     </div>
   </div>
@@ -130,8 +214,97 @@
       toast.style.borderColor = ok ? "#4ade80" : "#f87171";
       toast.style.color = ok ? "#4ade80" : "#f87171";
       toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2000);
+      setTimeout(() => toast.classList.remove("show"), 2300);
     }
+
+    function extractVideoId(input) {
+      const m = (input || "").match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{6,})/);
+      return m ? m[1] : "";
+    }
+
+    // --- RECONHECIMENTO AUTOMÁTICO DO VÍDEO ---
+    const songQueryInput = document.getElementById("song-query");
+    const previewBox = document.getElementById("video-preview");
+    const previewThumb = document.getElementById("preview-thumb");
+    const previewUrl = document.getElementById("preview-url");
+
+    function updatePreview() {
+      const vid = extractVideoId(songQueryInput.value.trim());
+      if (vid) {
+        previewThumb.src = `https://i.ytimg.com/vi/${vid}/mqdefault.jpg`;
+        previewUrl.textContent = `https://www.youtube.com/watch?v=${vid}`;
+        previewBox.classList.add("show");
+      } else {
+        previewBox.classList.remove("show");
+      }
+    }
+
+    songQueryInput.addEventListener("input", updatePreview);
+    songQueryInput.addEventListener("paste", () => setTimeout(updatePreview, 50));
+
+    document.getElementById("btn-paste-link").addEventListener("click", async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text && text.trim()) {
+          songQueryInput.value = text.trim();
+          updatePreview();
+          const vid = extractVideoId(songQueryInput.value);
+          showToast(vid ? "Vídeo reconhecido! Toque em Enviar p/ Fila." : "Texto colado!");
+          return;
+        }
+      } catch (_) {}
+      songQueryInput.focus();
+      showToast("Segure no campo para colar o link", false);
+    });
+
+    document.getElementById("btn-search-yt").addEventListener("click", () => {
+      const q = songQueryInput.value.trim();
+      const ytUrl = q && !extractVideoId(q)
+        ? `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`
+        : "https://www.youtube.com/";
+      window.open(ytUrl, "_blank", "noopener,noreferrer");
+      showToast("Copie o link do vídeo e volte aqui para colar!");
+    });
+
+    // --- MODO COMBO ---
+    let comboEnabled = true;
+    let comboStreak = 0;
+    let comboTimer = null;
+
+    const btnComboToggle = document.getElementById("btn-combo-toggle");
+    const comboBanner = document.getElementById("combo-banner");
+    const comboMultLabel = document.getElementById("combo-mult-label");
+    const comboStreakLabel = document.getElementById("combo-streak-label");
+
+    function getComboMultiplier() {
+      if (!comboEnabled) return 1;
+      return Math.min(5, 1 + Math.floor(comboStreak / 2));
+    }
+
+    function updateComboUI() {
+      const mult = getComboMultiplier();
+      btnComboToggle.classList.toggle("active", comboEnabled);
+      btnComboToggle.textContent = comboEnabled ? "🔥 COMBO ON" : "COMBO OFF";
+      comboBanner.classList.toggle("show", comboEnabled);
+      comboMultLabel.textContent = `x${mult}`;
+      comboStreakLabel.textContent = `${comboStreak} seguidos`;
+    }
+
+    function bumpCombo() {
+      if (!comboEnabled) return 1;
+      comboStreak += 1;
+      if (comboTimer) clearTimeout(comboTimer);
+      comboTimer = setTimeout(() => { comboStreak = 0; updateComboUI(); }, 15000);
+      updateComboUI();
+      return getComboMultiplier();
+    }
+
+    btnComboToggle.addEventListener("click", () => {
+      comboEnabled = !comboEnabled;
+      if (!comboEnabled) comboStreak = 0;
+      updateComboUI();
+      showToast(comboEnabled ? "Modo Combo ativado! 🔥" : "Modo Combo desativado");
+    });
 
     async function sendEvent(payload, okMsg) {
       if (!room) return showToast("Leia o QR Code da tela novamente", false);
@@ -150,24 +323,30 @@
     }
 
     document.getElementById("btn-add-queue").addEventListener("click", () => {
-      const q = document.getElementById("song-query").value.trim();
-      if (!q) return showToast("Digite o link ou nome da música", false);
-      let videoId = "";
-      const m = q.match(/(?:v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-      if (m) videoId = m[1];
+      const q = songQueryInput.value.trim();
+      if (!q) return showToast("Cole um link ou digite o nome da música", false);
+      const videoId = extractVideoId(q);
       sendEvent({ type: "queue", query: q, videoId }, "Música enviada para a fila! 🎵");
-      document.getElementById("song-query").value = "";
+      songQueryInput.value = "";
+      updatePreview();
     });
 
     document.getElementById("btn-send-score").addEventListener("click", () => {
-      sendEvent({ type: "score", score: Number(scoreSlider.value) }, `Nota ${scoreSlider.value} enviada! ⭐`);
+      const mult = bumpCombo();
+      const score = Number(scoreSlider.value);
+      const extra = comboEnabled && mult > 1 ? ` (COMBO x${mult}!)` : "";
+      sendEvent({ type: "score", score, combo: mult }, `Nota ${score} enviada!${extra} ⭐`);
     });
 
     document.querySelectorAll(".btn-react").forEach((btn) => {
       btn.addEventListener("click", () => {
-        sendEvent({ type: "reaction", emoji: btn.dataset.react, label: btn.dataset.label }, `${btn.dataset.react} Enviado!`);
+        const mult = bumpCombo();
+        const extra = comboEnabled && mult > 1 ? ` · x${mult}` : "";
+        sendEvent({ type: "reaction", emoji: btn.dataset.react, label: btn.dataset.label, combo: mult }, `${btn.dataset.react} Enviado!${extra}`);
       });
     });
+
+    updateComboUI();
   </script>
 </body>
 </html>
