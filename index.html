@@ -64,6 +64,106 @@
       right: 0;
       z-index: 50;
       padding-top: env(safe-area-inset-top, 0px);
+      background: rgba(14, 21, 37, 0.92);
+      border-bottom: 1px solid rgba(30, 41, 59, 0.9);
+    }
+
+    header.site-header .max-w-6xl {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    header.site-header a {
+      text-decoration: none;
+      color: #f8fafc;
+    }
+
+    header.site-header img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      object-fit: cover;
+      display: block;
+    }
+
+    header.site-header nav {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      header.site-header nav {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+    }
+
+    main#topo {
+      width: 100%;
+      max-width: 100%;
+      padding: max(126px, calc(env(safe-area-inset-top, 0px) + 112px)) 16px 56px;
+      margin: 0 auto;
+      overflow-x: hidden;
+    }
+
+    main#topo section {
+      max-width: 1024px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    main#topo img.float-slow {
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto;
+    }
+
+    main#topo h1 {
+      font-size: 28px;
+      line-height: 1.15;
+      margin: 0 0 18px;
+      font-weight: 900;
+    }
+
+    main#topo h2 {
+      font-size: 24px;
+      line-height: 1.2;
+      margin: 8px 0 12px;
+      font-weight: 800;
+    }
+
+    main#topo p {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    main#topo a,
+    main#topo button {
+      text-decoration: none;
+    }
+
+    #config-modal.hidden {
+      display: none !important;
+    }
+
+    #config-modal.flex {
+      display: flex !important;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(2, 6, 23, 0.85);
     }
 
     img, svg {
