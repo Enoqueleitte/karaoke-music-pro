@@ -2,7 +2,13 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:title" content="Karaokê Music Pro — Transforme o YouTube num Karaokê Profissional" />
+  <meta property="og:description" content="Letras sincronizadas em tempo real, removedor vocal Mid/Side, controle de tom e Palco Interativo via QR Code." />
+  <meta property="og:type" content="website" />
   <title>Karaokê Music Pro — Transforme o YouTube num Karaokê Profissional</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -20,28 +26,52 @@
       --neon-gold: #facc15;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
     html {
       scroll-behavior: smooth;
       font-family: "Inter", system-ui, -apple-system, sans-serif;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       margin: 0;
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
       background-color: var(--bg-deep);
       color: #f8fafc;
       overflow-x: hidden;
+      touch-action: manipulation;
       background-image:
         radial-gradient(circle at 12% 10%, rgba(6, 182, 212, 0.16), transparent 38%),
         radial-gradient(circle at 88% 18%, rgba(217, 70, 239, 0.15), transparent 40%),
         radial-gradient(circle at 50% 85%, rgba(250, 204, 21, 0.08), transparent 45%);
     }
 
+    /* CSS crítico de segurança para WebView do Instagram */
+    header.site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    img, svg {
+      max-width: 100%;
+    }
+
     .glass {
-      background: rgba(14, 21, 37, 0.78);
+      background: rgba(14, 21, 37, 0.82);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
     }
@@ -142,12 +172,12 @@
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+<body class="min-h-[100dvh] w-full antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
 
   <!-- =========================================================
        1. CABEÇALHO FIXO (STICKY NAVBAR)
        ========================================================= -->
-  <header class="fixed top-0 left-0 right-0 z-50 glass border-b border-slate-800/80">
+  <header class="site-header fixed top-0 left-0 right-0 z-50 glass border-b border-slate-800/80">
     <!-- Faixa de Promoção de Fim de Ano -->
     <div class="promo-banner py-1.5 px-4 text-center text-[11px] sm:text-xs font-bold text-yellow-200 tracking-wide">
       🎉 <span class="text-white">Promoção de Fim de Ano:</span> <span class="text-yellow-300 font-black">80% OFF</span> por tempo limitado!
@@ -187,7 +217,7 @@
   <!-- =========================================================
        2. HERO SECTION
        ========================================================= -->
-  <main id="topo" class="pt-36 pb-16 sm:pt-44 sm:pb-24 px-4 sm:px-6">
+  <main id="topo" class="pt-36 pb-16 sm:pt-44 sm:pb-24 px-4 sm:px-6 w-full max-w-full overflow-x-hidden">
     <section class="max-w-5xl mx-auto text-center">
       <!-- Logo Hero -->
       <div class="flex justify-center mb-6">
@@ -206,13 +236,13 @@
       </div>
 
       <!-- Headline -->
-      <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white leading-[1.08] mb-6">
+      <h1 class="text-3xl sm:text-6xl font-black tracking-tight text-white leading-[1.1] mb-6">
         Transforme o YouTube num
         <span class="gradient-text block mt-1">Karaokê Profissional</span>
       </h1>
 
       <!-- Subtitle -->
-      <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed mb-9">
+      <p class="text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed mb-9">
         Cante suas músicas favoritas com <strong class="text-white">letras sincronizadas em tempo real</strong>,
         <strong class="text-cyan-300">removedor vocal Mid/Side</strong> de estúdio,
         <strong class="text-fuchsia-300">controle de tom, velocidade e Loop A-B</strong> e
