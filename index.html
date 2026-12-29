@@ -386,6 +386,33 @@
     .font-black { font-weight: 900; }
     .space-y-3 > * + * { margin-top: 0.75rem; }
     .overflow-hidden { overflow: hidden; }
+
+    /* Tamanhos explícitos de ícones para não ficarem gigantes no mobile / Instagram */
+    .w-4 { width: 1rem; max-width: 1rem; }
+    .h-4 { height: 1rem; max-height: 1rem; }
+    .w-5 { width: 1.25rem; max-width: 1.25rem; }
+    .h-5 { height: 1.25rem; max-height: 1.25rem; }
+    .w-9 { width: 2.25rem; max-width: 2.25rem; }
+    .h-9 { height: 2.25rem; max-height: 2.25rem; }
+    .w-11 { width: 2.75rem; max-width: 2.75rem; }
+    .h-11 { height: 2.75rem; max-height: 2.75rem; }
+    .w-24 { width: 6rem; max-width: 6rem; }
+    .h-24 { height: 6rem; max-height: 6rem; }
+
+    /* Garante que SVGs dentro de botões, cards, listas e FAQ respeitem o tamanho */
+    svg {
+      flex-shrink: 0;
+    }
+    @media (max-width: 639px) {
+      main#topo img.float-slow {
+        width: 84px;
+        height: 84px;
+      }
+      .faq-chevron {
+        width: 1.15rem;
+        height: 1.15rem;
+      }
+    }
   </style>
 </head>
 <body class="min-h-[100dvh] w-full antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
