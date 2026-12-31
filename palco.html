@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Karaokê Music Pro — Palco ao Vivo</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -10,6 +10,7 @@
       width: 100%;
       overflow-x: hidden;
       touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
     }
     body {
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -51,7 +52,7 @@
     input[type="text"] {
       width: 100%; padding: 12px; border-radius: 10px;
       border: 1px solid rgba(56, 189, 248, 0.35); background: #0b1224;
-      color: #fff; font-size: 15px; outline: none;
+      color: #fff; font-size: 16px; outline: none;
     }
     input[type="text"]:focus { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2); }
     .row { display: flex; gap: 8px; }
@@ -103,6 +104,7 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
       width: 100%;
+      touch-action: manipulation;
     }
     .btn-react {
       width: 100%;
@@ -251,6 +253,11 @@
   </div>
 
   <script>
+    // --- BLOQUEIA ZOOM DE PINÇA E DUPLO TOQUE (MANTÉM CLIQUES 100% RESPONSIVOS) ---
+    document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+    document.addEventListener("gesturechange", (e) => e.preventDefault(), { passive: false });
+    document.addEventListener("dblclick", (e) => e.preventDefault(), { passive: false });
+
     const params = new URLSearchParams(window.location.search);
     const room = (params.get("room") || "").trim();
     const apiBase = (params.get("api") || "https://karaokemusicpro-api.enoque-paulino-leite.workers.dev").replace(/\/$/, "");
