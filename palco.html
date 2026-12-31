@@ -678,7 +678,7 @@
       });
     });
 
-    // --- PONTUAÇÃO (MESMA LÓGICA 3s PARADO / TETO 6s, SEM TRAVAR CLIQUES) ---
+    // --- PONTUAÇÃO (SOMA O COMBO NA PRÓPRIA NOTA, 1 ÚNICA REQUISIÇÃO) ---
     let scorePending = null;
 
     function flushScoreBatch() {
@@ -689,16 +689,26 @@
       if (entry.maxTimer) clearTimeout(entry.maxTimer);
 
       const mult = bumpCombo(Math.min(entry.count, 3));
-      const extra = comboEnabled && mult > 1 ? ` · Combo x${mult}!` : "";
+      const baseScore = entry.score;
+
+      // Calcula a nota já somada pelo combo antes de enviar (1 única requisição)
+      const totalScore = comboEnabled && entry.count > 1
+        ? baseScore * entry.count
+        : baseScore;
+
+      const extra = comboEnabled && entry.count > 1
+        ? ` · Combo ${entry.count}x (Total: ${totalScore} pts)!`
+        : "";
+
       const guestComCombo = entry.count > 1
         ? `${nameEl.value.trim()} (${entry.count}x)`
         : nameEl.value.trim();
 
       sendEvent(
-        { type: "score", score: entry.score, combo: mult, count: entry.count, guest: guestComCombo },
+        { type: "score", score: totalScore, combo: mult, count: entry.count, guest: guestComCombo },
         entry.count > 1
-          ? `⭐ Nota ${entry.score} (${entry.count}x) enviada para o telão!${extra}`
-          : `⭐ Nota ${entry.score} enviada para o telão!${extra}`
+          ? `⭐ ${entry.count}x nota ${baseScore} = ${totalScore} pts enviados!${extra}`
+          : `⭐ Nota ${baseScore} enviada para o telão!${extra}`
       );
     }
 
