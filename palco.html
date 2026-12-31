@@ -20,7 +20,7 @@
       display: flex;
       justify-content: center;
     }
-    .app { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 14px; padding-bottom: 40px; }
+    .app { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 14px; padding-bottom: 48px; }
     .header {
       text-align: center; padding: 16px 14px; border-radius: 18px;
       background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(56, 189, 248, 0.45);
@@ -51,7 +51,7 @@
     input[type="text"] {
       width: 100%; padding: 12px; border-radius: 10px;
       border: 1px solid rgba(56, 189, 248, 0.35); background: #0b1224;
-      color: #fff; font-size: 16px; outline: none;
+      color: #fff; font-size: 15px; outline: none;
     }
     input[type="text"]:focus { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2); }
     .row { display: flex; gap: 8px; }
@@ -59,15 +59,17 @@
     button { touch-action: manipulation; }
     .btn {
       width: 100%; padding: 12px 14px; border: none; border-radius: 12px;
-      font-size: 14px; font-weight: 800; cursor: pointer; transition: opacity 0.1s;
+      font-size: 13.5px; font-weight: 800; cursor: pointer; transition: opacity 0.1s;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       user-select: none; -webkit-user-select: none;
     }
     .btn:active { opacity: 0.85; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-sm { width: auto; padding: 10px 14px; font-size: 13px; white-space: nowrap; }
+    .btn-sm { width: auto; padding: 10px 12px; font-size: 12.5px; white-space: nowrap; }
+    .btn-xs { width: auto; padding: 6px 10px; font-size: 11.5px; border-radius: 8px; white-space: nowrap; }
     .btn-primary { background: linear-gradient(90deg, #06b6d4, #3b82f6); color: #0b1120; }
     .btn-gold { background: linear-gradient(90deg, #facc15, #f59e0b); color: #0b1120; }
+    .btn-danger { background: linear-gradient(90deg, #ef4444, #dc2626); color: #fff; }
     .btn-ghost {
       background: rgba(30, 41, 59, 0.9); color: #e2e8f0;
       border: 1px solid rgba(56, 189, 248, 0.35); font-size: 12.5px; padding: 10px 12px;
@@ -113,6 +115,71 @@
     .preview-title { font-size: 12.5px; font-weight: 700; color: #4ade80; }
     .preview-sub { font-size: 11px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
     .preview-author { font-size: 10.5px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+
+    /* BUSCADOR INTEGRADO DO YOUTUBE */
+    .yt-results-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .yt-results-wrap.show { display: flex; }
+    .yt-results-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11.5px; color: #94a3b8; font-weight: 700;
+    }
+    .yt-results-list {
+      display: flex; flex-direction: column; gap: 8px;
+      max-height: 360px; overflow-y: auto; padding-right: 2px;
+    }
+    .yt-results-list::-webkit-scrollbar { width: 5px; }
+    .yt-results-list::-webkit-scrollbar-track { background: #0b1224; border-radius: 999px; }
+    .yt-results-list::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+    .yt-item {
+      display: flex; flex-direction: column; gap: 8px;
+      padding: 8px; border-radius: 12px;
+      background: rgba(11, 18, 36, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    .yt-item-top { display: flex; gap: 10px; align-items: flex-start; }
+    .yt-thumb-wrap {
+      position: relative; width: 96px; aspect-ratio: 16/9; flex-shrink: 0;
+      border-radius: 8px; overflow: hidden; background: #1e293b; cursor: pointer;
+    }
+    .yt-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .yt-play-badge {
+      position: absolute; inset: 0; background: rgba(0,0,0,0.32);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; color: #fff;
+    }
+    .yt-info { flex: 1; min-width: 0; }
+    .yt-title {
+      font-size: 12.5px; font-weight: 700; color: #f8fafc; line-height: 1.3;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      cursor: pointer;
+    }
+    .yt-channel { font-size: 11px; color: #94a3b8; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .yt-actions { display: flex; gap: 6px; }
+    .yt-loading {
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; padding: 18px 8px; color: #cbd5e1; font-size: 12.5px;
+    }
+    .yt-loading.show { display: flex; }
+    .spinner {
+      width: 26px; height: 26px; border: 3px solid rgba(56, 189, 248, 0.25);
+      border-top-color: #38bdf8; border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .yt-empty {
+      display: none; flex-direction: column; align-items: center; gap: 8px;
+      padding: 14px; text-align: center; font-size: 12px; color: #94a3b8;
+      background: rgba(11, 18, 36, 0.7); border-radius: 10px;
+      border: 1px dashed rgba(148, 163, 184, 0.3);
+    }
+    .yt-empty.show { display: flex; }
+
     .reactions-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -140,18 +207,18 @@
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
       background: rgba(15, 23, 42, 0.96); border: 1px solid #4ade80; color: #4ade80;
       padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
-      opacity: 0; pointer-events: none; transition: opacity 0.18s; z-index: 99;
+      opacity: 0; pointer-events: none; transition: opacity 0.18s; z-index: 250;
       text-align: center; max-width: 92vw;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
     .toast.show { opacity: 1; }
 
-    /* POPUP DE NOME OBRIGATÓRIO */
+    /* MODAIS */
     .modal-backdrop {
       position: fixed; inset: 0;
-      background: rgba(2, 6, 23, 0.78);
+      background: rgba(2, 6, 23, 0.82);
       display: none; align-items: center; justify-content: center;
-      padding: 20px; z-index: 200;
+      padding: 16px; z-index: 200;
       backdrop-filter: blur(4px);
     }
     .modal-backdrop.show { display: flex; }
@@ -168,6 +235,26 @@
     .modal-icon { font-size: 32px; line-height: 1; }
     .modal-title { font-size: 17px; font-weight: 800; color: #f8fafc; }
     .modal-desc { font-size: 13px; color: #cbd5e1; line-height: 1.45; }
+
+    /* PLAYER MODAL */
+    .player-box {
+      width: 100%; max-width: 560px;
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.75);
+      display: flex; flex-direction: column;
+    }
+    .player-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .player-title {
+      font-size: 13px; font-weight: 700; color: #f8fafc;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .player-frame-wrap { width: 100%; aspect-ratio: 16/9; background: #000; }
+    .player-frame-wrap iframe { width: 100%; height: 100%; border: 0; }
   </style>
 </head>
 <body>
@@ -200,10 +287,10 @@
       <div class="help-box" id="help-box">
         <strong>Como colocar uma música do YouTube na fila:</strong>
         <ol>
-          <li>Digite o nome da música (ex: <em>Evidências karaokê</em>) e toque em <strong>🔎 Buscar no YouTube</strong>.</li>
-          <li>Escolha o vídeo no YouTube e toque em <strong>Compartilhar → Copiar link</strong>.</li>
-          <li>Volte para esta tela, toque em <strong>📋 Colar</strong> (ou segure no campo e cole).</li>
-          <li>Confira a miniatura e o título e toque em <strong>➕ Enviar p/ Fila</strong>.</li>
+          <li>Digite o nome da música (ex: <em>Evidências karaokê</em>) e toque em <strong>🔎 Buscar</strong>.</li>
+          <li>Se ela estiver no nosso catálogo, você já seleciona aqui mesmo na tela.</li>
+          <li>Se não estiver, abriremos a busca no YouTube — aí é só tocar em <strong>Compartilhar → Copiar link</strong>.</li>
+          <li>Volte para cá, toque em <strong>📋 Colar</strong> e depois em <strong>➕ Enviar p/ Fila</strong>.</li>
         </ol>
       </div>
 
@@ -222,8 +309,29 @@
       </div>
 
       <div class="row">
-        <button type="button" class="btn btn-ghost" id="btn-search-yt">🔎 Buscar no YouTube</button>
+        <button type="button" class="btn btn-danger" id="btn-search-inline">🔎 Buscar</button>
         <button type="button" class="btn btn-primary" id="btn-add-queue">➕ Enviar p/ Fila</button>
+      </div>
+
+      <!-- Carregamento do Buscador Integrado -->
+      <div class="yt-loading" id="yt-loading">
+        <div class="spinner"></div>
+        <span>Procurando no catálogo...</span>
+      </div>
+
+      <!-- Erro / Vazio -->
+      <div class="yt-empty" id="yt-empty">
+        <span id="yt-empty-msg">Nenhum vídeo encontrado para essa busca.</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-open-yt-ext">↗ Abrir busca no YouTube</button>
+      </div>
+
+      <!-- Lista de Resultados Integrados -->
+      <div class="yt-results-wrap" id="yt-results-wrap">
+        <div class="yt-results-head">
+          <span id="yt-results-count">Resultados do YouTube</span>
+          <button type="button" class="btn-help" id="btn-clear-results">✕ Limpar</button>
+        </div>
+        <div class="yt-results-list" id="yt-results-list"></div>
       </div>
     </div>
 
@@ -261,6 +369,7 @@
 
   <div class="toast" id="toast">Enviado!</div>
 
+  <!-- MODAL: NOME OBRIGATÓRIO -->
   <div class="modal-backdrop" id="name-modal" role="dialog" aria-modal="true" aria-labelledby="name-modal-title">
     <div class="modal-box">
       <div class="modal-icon">✍️</div>
@@ -274,6 +383,55 @@
     const params = new URLSearchParams(window.location.search);
     const room = (params.get("room") || "").trim();
     const apiBase = (params.get("api") || "https://karaokemusicpro-api.enoque-paulino-leite.workers.dev").replace(/\/$/, "");
+
+    // Cada cliente pode passar sua própria chave pela URL do QR Code (?ytKey=SUA_CHAVE)
+    // ou ela pode ser salva no navegador (localStorage) / definida como padrão abaixo.
+    const urlYtKey = (params.get("ytKey") || "").trim();
+    if (urlYtKey) {
+      try { localStorage.setItem("kmp_yt_api_key", urlYtKey); } catch (_) {}
+    }
+    const savedYtKey = (() => {
+      try { return (localStorage.getItem("kmp_yt_api_key") || "").trim(); } catch (_) { return ""; }
+    })();
+    const YOUTUBE_API_KEY = urlYtKey || savedYtKey || "COLE_SUA_CHAVE_AQUI";
+
+    // --- CATÁLOGO PRÓPRIO (BUSCA INSTANTÂNEA E COTA ILIMITADA) ---
+    // Basta colocar um arquivo "catalogo.json" na mesma pasta deste index.html no GitHub Pages.
+    const CATALOG_FALLBACK = [
+      { id: "eN9lF6wT5G8", title: "Evidências - Chitãozinho & Xororó (Karaokê)", channel: "Karaokê Brasil" },
+      { id: "M0b7Y3tQ9R4", title: "Boate Azul - Bruno & Marrone (Karaokê)", channel: "Karaokê Brasil" },
+      { id: "pX2kL8nV1J6", title: "Cheia de Manias - Raça Negra (Karaokê)", channel: "Karaokê Pagode" },
+      { id: "rT5mW9qC3H2", title: "Dormi na Praça - Bruno & Marrone (Karaokê)", channel: "Karaokê Sertanejo" },
+      { id: "kL8vP2xN7F1", title: "Ana Júlia - Los Hermanos (Karaokê)", channel: "Karaokê Rock BR" },
+      { id: "wQ4jM6bZ9D3", title: "Fio de Cabelo - Chitãozinho & Xororó (Karaokê)", channel: "Karaokê Sertanejo" },
+      { id: "vB7nK3cX5L8", title: "Tempo Perdido - Legião Urbana (Karaokê)", channel: "Karaokê Rock BR" },
+      { id: "jH9dS1fG4K2", title: "Trem Bala - Ana Vilela (Karaokê)", channel: "Karaokê MPB" }
+    ];
+    let catalogCache = null;
+
+    function normalizeText(str) {
+      return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    async function loadOwnCatalog() {
+      if (catalogCache) return catalogCache;
+      try {
+        const res = await fetchWithTimeout("./catalogo.json", {}, 4000);
+        if (!res.ok) throw new Error("catalogo.json não encontrado");
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          catalogCache = data;
+          return catalogCache;
+        }
+      } catch (_) {}
+      catalogCache = CATALOG_FALLBACK;
+      return catalogCache;
+    }
+
     document.getElementById("room-label").textContent = room
       ? `Sessão exclusiva: ${room}`
       : "Sessão inválida (leia o QR Code novamente)";
@@ -302,6 +460,15 @@
       toast.classList.add("show");
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove("show"), duration);
+    }
+
+    function escapeHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
     }
 
     // --- POPUP DE NOME OBRIGATÓRIO ---
@@ -339,7 +506,7 @@
     });
 
     function extractVideoId(input) {
-      const m = (input || "").match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{6,})/);
+      const m = (input || "").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{6,})/);
       return m ? m[1] : "";
     }
 
@@ -395,6 +562,16 @@
 
     songQueryInput.addEventListener("input", updatePreview);
     songQueryInput.addEventListener("paste", () => setTimeout(updatePreview, 50));
+    songQueryInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (extractVideoId(songQueryInput.value.trim())) {
+          document.getElementById("btn-add-queue").click();
+        } else {
+          searchYouTubeInline();
+        }
+      }
+    });
 
     document.getElementById("btn-paste-link").addEventListener("click", async () => {
       try {
@@ -411,13 +588,175 @@
       showToast("Segure no campo para colar o link", "err");
     });
 
-    document.getElementById("btn-search-yt").addEventListener("click", () => {
+    // --- BUSCADOR INTEGRADO DO YOUTUBE ---
+    const ytLoading = document.getElementById("yt-loading");
+    const ytEmpty = document.getElementById("yt-empty");
+    const ytEmptyMsg = document.getElementById("yt-empty-msg");
+    const ytResultsWrap = document.getElementById("yt-results-wrap");
+    const ytResultsList = document.getElementById("yt-results-list");
+    const ytResultsCount = document.getElementById("yt-results-count");
+    const btnSearchInline = document.getElementById("btn-search-inline");
+    let lastSearchTerm = "";
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 5000) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { ...options, signal: controller.signal });
+        clearTimeout(timeoutId);
+        return res;
+      } catch (err) {
+        clearTimeout(timeoutId);
+        throw err;
+      }
+    }
+
+    async function getDynamicInvidiousInstances() {
+      const defaults = [
+        "https://inv.thepixora.com",
+        "https://inv.nadeko.net",
+        "https://invidious.nerdvpn.de"
+      ];
+      try {
+        const res = await fetchWithTimeout("https://api.invidious.io/instances.json?sort_by=health", {}, 4000);
+        if (!res.ok) return defaults;
+        const data = await res.json();
+        const live = data
+          .filter(([, info]) => info && info.type === "https" && info.api === true && info.monitor && !info.monitor.down)
+          .map(([domain]) => `https://${domain}`)
+          .slice(0, 6);
+        return live.length > 0 ? [...new Set([...live, ...defaults])] : defaults;
+      } catch (_) {
+        return defaults;
+      }
+    }
+
+    function parseInnerTubeResults(json) {
+      const results = [];
+      try {
+        const contents = json?.contents?.twoColumnSearchResultsRenderer?.primaryContents?.sectionListRenderer?.contents || [];
+        for (const section of contents) {
+          const items = section?.itemSectionRenderer?.contents || [];
+          for (const item of items) {
+            const vr = item.videoRenderer;
+            if (vr && vr.videoId) {
+              results.push({
+                id: vr.videoId,
+                title: vr.title?.runs?.map(r => r.text).join("") || `Vídeo (${vr.videoId})`,
+                channel: vr.ownerText?.runs?.[0]?.text || "YouTube",
+                thumbnail: `https://i.ytimg.com/vi/${vr.videoId}/mqdefault.jpg`
+              });
+            }
+            if (results.length >= 12) return results;
+          }
+        }
+      } catch (_) {}
+      return results;
+    }
+
+    function renderYtResults(items) {
+      ytResultsList.innerHTML = items.map(v => `
+        <div class="yt-item">
+          <div class="yt-item-top">
+            <div class="yt-thumb-wrap" data-select-id="${escapeHtml(v.id)}" data-select-title="${escapeHtml(v.title)}">
+              <img src="${v.thumbnail}" alt="${escapeHtml(v.title)}" onerror="this.src='https://placehold.co/320x180/1e293b/94a3b8?text=Video'" />
+            </div>
+            <div class="yt-info">
+              <div class="yt-title" data-select-id="${escapeHtml(v.id)}" data-select-title="${escapeHtml(v.title)}">${escapeHtml(v.title)}</div>
+              <div class="yt-channel">${escapeHtml(v.channel)}</div>
+            </div>
+          </div>
+          <div class="yt-actions">
+            <button type="button" class="btn btn-primary btn-xs" style="width:100%" data-select-id="${escapeHtml(v.id)}" data-select-title="${escapeHtml(v.title)}">✓ Selecionar música</button>
+          </div>
+        </div>
+      `).join("");
+
+      ytResultsList.querySelectorAll("[data-select-id]").forEach(el => {
+        el.addEventListener("click", () => {
+          const vid = el.dataset.selectId;
+          const title = el.dataset.selectTitle;
+          songQueryInput.value = `https://www.youtube.com/watch?v=${vid}`;
+          resolvedVideoId = vid;
+          resolvedTitle = title;
+          lastLookupId = vid;
+          previewThumb.src = `https://i.ytimg.com/vi/${vid}/mqdefault.jpg`;
+          previewTitleText.textContent = title;
+          previewAuthor.textContent = `https://www.youtube.com/watch?v=${vid}`;
+          previewBox.classList.add("show");
+          songQueryInput.scrollIntoView({ behavior: "smooth", block: "center" });
+          showToast("Música selecionada! Toque em Enviar p/ Fila.", "ok");
+        });
+      });
+
+      ytResultsCount.textContent = `${items.length} resultado(s) encontrado(s)`;
+      ytResultsWrap.classList.add("show");
+    }
+
+    async function searchYouTubeInline() {
       const q = songQueryInput.value.trim();
-      const ytUrl = q && !extractVideoId(q)
+      if (!q) {
+        showToast("Digite o nome da música para buscar", "info");
+        songQueryInput.focus();
+        return;
+      }
+
+      if (extractVideoId(q)) {
+        updatePreview();
+        showToast("Link já reconhecido! Toque em Enviar p/ Fila.", "ok");
+        return;
+      }
+
+      lastSearchTerm = q;
+      ytEmpty.classList.remove("show");
+      ytResultsWrap.classList.remove("show");
+      ytLoading.classList.add("show");
+      btnSearchInline.disabled = true;
+
+      const catalog = await loadOwnCatalog();
+      const term = normalizeText(q);
+      const words = term.split(/\s+/).filter(Boolean);
+
+      const results = catalog
+        .filter(item => {
+          const hay = normalizeText(`${item.title || ""} ${item.channel || ""}`);
+          return words.every(w => hay.includes(w));
+        })
+        .slice(0, 20)
+        .map(item => ({
+          id: item.id,
+          title: item.title || "Sem título",
+          channel: item.channel || "Karaokê Music Pro",
+          thumbnail: item.thumbnail || `https://i.ytimg.com/vi/${item.id}/mqdefault.jpg`
+        }));
+
+      ytLoading.classList.remove("show");
+      btnSearchInline.disabled = false;
+
+      if (results.length > 0) {
+        renderYtResults(results);
+      } else {
+        const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+        ytEmptyMsg.textContent = "Não encontramos no catálogo local. Abrindo a busca no YouTube para você copiar o link e colar aqui!";
+        ytEmpty.classList.add("show");
+        showToast("Não achou no catálogo — abrindo no YouTube!", "info", 3200);
+        window.open(ytUrl, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    btnSearchInline.addEventListener("click", searchYouTubeInline);
+
+    document.getElementById("btn-clear-results").addEventListener("click", () => {
+      ytResultsWrap.classList.remove("show");
+      ytResultsList.innerHTML = "";
+    });
+
+    document.getElementById("btn-open-yt-ext").addEventListener("click", () => {
+      const q = lastSearchTerm || songQueryInput.value.trim();
+      const ytUrl = q
         ? `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`
         : "https://www.youtube.com/";
       window.open(ytUrl, "_blank", "noopener,noreferrer");
-      showToast("Copie o link do vídeo e volte aqui!", "info");
     });
 
     // --- MODO COMBO ---
