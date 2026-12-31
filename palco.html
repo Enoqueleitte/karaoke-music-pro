@@ -601,7 +601,7 @@
         const res = await fetch(`${apiBase}/stage/${encodeURIComponent(room)}/event`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...payload, guest }),
+          body: JSON.stringify({ guest, ...payload }),
           signal: controller.signal
         });
         clearTimeout(timeout);
@@ -630,10 +630,15 @@
       const mult = bumpCombo(Math.min(entry.count, 3));
       const count = entry.count;
       const extra = comboEnabled && mult > 1 ? ` · Combo x${mult}` : "";
+      const labelComCombo = count > 1
+        ? `${entry.label} ${count}x!`
+        : entry.label;
 
       sendEvent(
-        { type: "reaction", emoji: entry.emoji, label: entry.label, combo: mult, count },
-        count > 1 ? `${entry.emoji} x${count} Enviado para o telão!${extra}` : `${entry.emoji} Enviado para o telão!${extra}`
+        { type: "reaction", emoji: entry.emoji, label: labelComCombo, combo: mult, count },
+        count > 1
+          ? `${entry.emoji} x${count} Enviado para o telão!${extra}`
+          : `${entry.emoji} Enviado para o telão!${extra}`
       );
     }
 
@@ -685,9 +690,15 @@
 
       const mult = bumpCombo(Math.min(entry.count, 3));
       const extra = comboEnabled && mult > 1 ? ` · Combo x${mult}!` : "";
+      const guestComCombo = entry.count > 1
+        ? `${nameEl.value.trim()} (${entry.count}x)`
+        : nameEl.value.trim();
+
       sendEvent(
-        { type: "score", score: entry.score, combo: mult },
-        `⭐ Nota ${entry.score} enviada para o telão!${extra}`
+        { type: "score", score: entry.score, combo: mult, count: entry.count, guest: guestComCombo },
+        entry.count > 1
+          ? `⭐ Nota ${entry.score} (${entry.count}x) enviada para o telão!${extra}`
+          : `⭐ Nota ${entry.score} enviada para o telão!${extra}`
       );
     }
 
