@@ -510,29 +510,49 @@
       );
     });
 
-    // --- REAÇÕES (ENVIO ÚNICO A CADA 3s PARADO / TETO 6s) ---
+    // --- REAÇÕES (FILA GLOBAL: 1 ÚNICA REQUISIÇÃO, SEM TEXTO 3x/12x) ---
     const IDLE_SEND_MS = 3000;
     const MAX_WAIT_MS = 6000;
-    const REACT_COOLDOWN_MS = 250;
-    const reactionQueue = new Map();
+    const REACT_COOLDOWN_MS = 200;
 
-    function flushReactionBatch(key) {
-      const entry = reactionQueue.get(key);
-      if (!entry) return;
-      reactionQueue.delete(key);
-      if (entry.idleTimer) clearTimeout(entry.idleTimer);
-      if (entry.maxTimer) clearTimeout(entry.maxTimer);
+    let reactionBatch = {
+      items: new Map(), // chave: emoji -> { emoji, label }
+      total: 0,
+      lastClick: 0,
+      idleTimer: null,
+      maxTimer: null
+    };
 
-      const count = entry.count;
-      const labelFinal = count > 1
-        ? `${entry.label} ${count}x!`
-        : entry.label;
+    function flushReactionBatch() {
+      if (reactionBatch.total === 0) return;
+
+      const items = Array.from(reactionBatch.items.values());
+
+      if (reactionBatch.idleTimer) clearTimeout(reactionBatch.idleTimer);
+      if (reactionBatch.maxTimer) clearTimeout(reactionBatch.maxTimer);
+
+      reactionBatch = {
+        items: new Map(),
+        total: 0,
+        lastClick: 0,
+        idleTimer: null,
+        maxTimer: null
+      };
+
+      let emojiFinal = "";
+      let labelFinal = "";
+
+      if (items.length === 1) {
+        emojiFinal = items[0].emoji;
+        labelFinal = items[0].label;
+      } else {
+        emojiFinal = items.map((i) => i.emoji).join(" ");
+        labelFinal = "";
+      }
 
       sendEvent(
-        { type: "reaction", emoji: entry.emoji, label: labelFinal, count },
-        count > 1
-          ? `${entry.emoji} x${count} enviado para o telão!`
-          : `${entry.emoji} enviado para o telão!`
+        { type: "reaction", emoji: emojiFinal, label: labelFinal },
+        `${emojiFinal} enviado para o telão!`
       );
     }
 
@@ -545,29 +565,28 @@
 
         const emoji = btn.dataset.react || "👏";
         const label = btn.dataset.label || "";
-        const key = `${emoji}::${label}`;
         const now = Date.now();
-        const existing = reactionQueue.get(key);
 
-        if (existing && now - existing.lastClick < REACT_COOLDOWN_MS) return;
+        if (now - reactionBatch.lastClick < REACT_COOLDOWN_MS) return;
 
-        if (!existing) {
-          reactionQueue.set(key, {
-            emoji,
-            label,
-            count: 1,
-            lastClick: now,
-            idleTimer: setTimeout(() => flushReactionBatch(key), IDLE_SEND_MS),
-            maxTimer: setTimeout(() => flushReactionBatch(key), MAX_WAIT_MS)
-          });
-          showToast(`${emoji} Enviando em instantes...`, "info", 3200);
-        } else {
-          existing.count += 1;
-          existing.lastClick = now;
-          clearTimeout(existing.idleTimer);
-          existing.idleTimer = setTimeout(() => flushReactionBatch(key), IDLE_SEND_MS);
-          showToast(`${emoji} x${existing.count} na fila...`, "info", 3200);
+        if (!reactionBatch.items.has(emoji)) {
+          reactionBatch.items.set(emoji, { emoji, label });
         }
+
+        reactionBatch.total += 1;
+        reactionBatch.lastClick = now;
+
+        if (reactionBatch.idleTimer) clearTimeout(reactionBatch.idleTimer);
+        reactionBatch.idleTimer = setTimeout(flushReactionBatch, IDLE_SEND_MS);
+
+        if (!reactionBatch.maxTimer) {
+          reactionBatch.maxTimer = setTimeout(flushReactionBatch, MAX_WAIT_MS);
+        }
+
+        const resumo = Array.from(reactionBatch.items.values())
+          .map((i) => i.emoji)
+          .join(" ");
+        showToast(`${resumo} na fila...`, "info", 3200);
 
         btn.classList.add("cooling");
         setTimeout(() => btn.classList.remove("cooling"), REACT_COOLDOWN_MS);
