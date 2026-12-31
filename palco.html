@@ -64,9 +64,8 @@
       user-select: none; -webkit-user-select: none;
     }
     .btn:active { opacity: 0.85; }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-sm { width: auto; padding: 10px 12px; font-size: 12.5px; white-space: nowrap; }
-    .btn-xs { width: auto; padding: 6px 10px; font-size: 11.5px; border-radius: 8px; white-space: nowrap; }
     .btn-primary { background: linear-gradient(90deg, #06b6d4, #3b82f6); color: #0b1120; }
     .btn-gold { background: linear-gradient(90deg, #facc15, #f59e0b); color: #0b1120; }
     .btn-danger { background: linear-gradient(90deg, #ef4444, #dc2626); color: #fff; }
@@ -87,23 +86,6 @@
     .help-box.show { display: block; }
     .help-box ol { padding-left: 18px; margin-top: 4px; display: flex; flex-direction: column; gap: 3px; }
     .help-box strong { color: #f8fafc; }
-    .btn-combo {
-      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
-      border: 1px solid rgba(250, 204, 21, 0.4); background: rgba(250, 204, 21, 0.12);
-      color: #fde047; cursor: pointer;
-    }
-    .btn-combo.active {
-      background: linear-gradient(90deg, #facc15, #f97316); color: #0b1120;
-      border-color: transparent; box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
-    }
-    .combo-banner {
-      display: none; align-items: center; justify-content: space-between;
-      padding: 8px 12px; border-radius: 10px;
-      background: linear-gradient(90deg, rgba(250, 204, 21, 0.18), rgba(236, 72, 153, 0.18));
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      font-size: 12.5px; font-weight: 800; color: #fef08a;
-    }
-    .combo-banner.show { display: flex; }
     .preview-box {
       display: none; align-items: center; gap: 10px; padding: 8px;
       border-radius: 12px; background: rgba(11, 18, 36, 0.95);
@@ -115,70 +97,6 @@
     .preview-title { font-size: 12.5px; font-weight: 700; color: #4ade80; }
     .preview-sub { font-size: 11px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
     .preview-author { font-size: 10.5px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
-
-    /* BUSCADOR INTEGRADO DO YOUTUBE */
-    .yt-results-wrap {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      padding-top: 6px;
-      border-top: 1px solid rgba(148, 163, 184, 0.2);
-    }
-    .yt-results-wrap.show { display: flex; }
-    .yt-results-head {
-      display: flex; align-items: center; justify-content: space-between;
-      font-size: 11.5px; color: #94a3b8; font-weight: 700;
-    }
-    .yt-results-list {
-      display: flex; flex-direction: column; gap: 8px;
-      max-height: 360px; overflow-y: auto; padding-right: 2px;
-    }
-    .yt-results-list::-webkit-scrollbar { width: 5px; }
-    .yt-results-list::-webkit-scrollbar-track { background: #0b1224; border-radius: 999px; }
-    .yt-results-list::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
-    .yt-item {
-      display: flex; flex-direction: column; gap: 8px;
-      padding: 8px; border-radius: 12px;
-      background: rgba(11, 18, 36, 0.92);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-    }
-    .yt-item-top { display: flex; gap: 10px; align-items: flex-start; }
-    .yt-thumb-wrap {
-      position: relative; width: 96px; aspect-ratio: 16/9; flex-shrink: 0;
-      border-radius: 8px; overflow: hidden; background: #1e293b; cursor: pointer;
-    }
-    .yt-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .yt-play-badge {
-      position: absolute; inset: 0; background: rgba(0,0,0,0.32);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 18px; color: #fff;
-    }
-    .yt-info { flex: 1; min-width: 0; }
-    .yt-title {
-      font-size: 12.5px; font-weight: 700; color: #f8fafc; line-height: 1.3;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-      cursor: pointer;
-    }
-    .yt-channel { font-size: 11px; color: #94a3b8; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .yt-actions { display: flex; gap: 6px; }
-    .yt-loading {
-      display: none; flex-direction: column; align-items: center; justify-content: center;
-      gap: 8px; padding: 18px 8px; color: #cbd5e1; font-size: 12.5px;
-    }
-    .yt-loading.show { display: flex; }
-    .spinner {
-      width: 26px; height: 26px; border: 3px solid rgba(56, 189, 248, 0.25);
-      border-top-color: #38bdf8; border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .yt-empty {
-      display: none; flex-direction: column; align-items: center; gap: 8px;
-      padding: 14px; text-align: center; font-size: 12px; color: #94a3b8;
-      background: rgba(11, 18, 36, 0.7); border-radius: 10px;
-      border: 1px dashed rgba(148, 163, 184, 0.3);
-    }
-    .yt-empty.show { display: flex; }
 
     .reactions-grid {
       display: grid;
@@ -202,6 +120,7 @@
     .btn-react.cooling { opacity: 0.72; }
     .score-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .score-val { font-size: 28px; font-weight: 900; color: #facc15; min-width: 56px; text-align: center; }
+    .score-hint { font-size: 11.5px; color: #94a3b8; text-align: center; }
     input[type="range"] { flex: 1; accent-color: #facc15; height: 8px; }
     .toast {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
@@ -213,7 +132,7 @@
     }
     .toast.show { opacity: 1; }
 
-    /* MODAIS */
+    /* MODAL */
     .modal-backdrop {
       position: fixed; inset: 0;
       background: rgba(2, 6, 23, 0.82);
@@ -235,26 +154,6 @@
     .modal-icon { font-size: 32px; line-height: 1; }
     .modal-title { font-size: 17px; font-weight: 800; color: #f8fafc; }
     .modal-desc { font-size: 13px; color: #cbd5e1; line-height: 1.45; }
-
-    /* PLAYER MODAL */
-    .player-box {
-      width: 100%; max-width: 560px;
-      background: #0f172a;
-      border: 1px solid rgba(56, 189, 248, 0.5);
-      border-radius: 16px; overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.75);
-      display: flex; flex-direction: column;
-    }
-    .player-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.2);
-    }
-    .player-title {
-      font-size: 13px; font-weight: 700; color: #f8fafc;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .player-frame-wrap { width: 100%; aspect-ratio: 16/9; background: #000; }
-    .player-frame-wrap iframe { width: 100%; height: 100%; border: 0; }
   </style>
 </head>
 <body>
@@ -314,19 +213,13 @@
     </div>
 
     <div class="card">
-      <div class="card-head">
-        <h2>3. Dar Nota ao Cantor</h2>
-        <button type="button" class="btn-combo active" id="btn-combo-toggle">🔥 COMBO ON</button>
-      </div>
-      <div class="combo-banner show" id="combo-banner">
-        <span>⚡ Multiplicador atual: <strong id="combo-mult-label">x1</strong></span>
-        <span id="combo-streak-label">0 seguidos</span>
-      </div>
+      <h2>3. Dar Nota ao Cantor</h2>
       <div class="score-row">
         <input type="range" id="score-slider" min="0" max="100" value="90" />
         <div class="score-val" id="score-val">90</div>
       </div>
       <button type="button" class="btn btn-gold" id="btn-send-score">⭐ Enviar Nota Agora</button>
+      <div class="score-hint">1 nota por vez a cada 3 segundos</div>
     </div>
 
     <div class="card">
@@ -362,7 +255,11 @@
     const room = (params.get("room") || "").trim();
     const apiBase = (params.get("api") || "https://karaokemusicpro-api.enoque-paulino-leite.workers.dev").replace(/\/$/, "");
 
-    document.getElementById("room-label").textContent = room
+    function isStageActive() {
+      return typeof room === "string" && room.trim().length >= 3;
+    }
+
+    document.getElementById("room-label").textContent = isStageActive()
       ? `Sessão exclusiva: ${room}`
       : "Sessão inválida (leia o QR Code novamente)";
 
@@ -390,15 +287,6 @@
       toast.classList.add("show");
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove("show"), duration);
-    }
-
-    function escapeHtml(text) {
-      return String(text || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
     }
 
     // --- POPUP DE NOME OBRIGATÓRIO ---
@@ -542,49 +430,10 @@
 
     btnSearchInline.addEventListener("click", searchYouTubeInline);
 
-    // --- MODO COMBO ---
-    let comboEnabled = true;
-    let comboStreak = 0;
-    let comboTimer = null;
-
-    const btnComboToggle = document.getElementById("btn-combo-toggle");
-    const comboBanner = document.getElementById("combo-banner");
-    const comboMultLabel = document.getElementById("combo-mult-label");
-    const comboStreakLabel = document.getElementById("combo-streak-label");
-
-    function getComboMultiplier() {
-      if (!comboEnabled) return 1;
-      return Math.min(5, 1 + Math.floor(comboStreak / 2));
-    }
-
-    function updateComboUI() {
-      const mult = getComboMultiplier();
-      btnComboToggle.classList.toggle("active", comboEnabled);
-      btnComboToggle.textContent = comboEnabled ? "🔥 COMBO ON" : "COMBO OFF";
-      comboBanner.classList.toggle("show", comboEnabled);
-      comboMultLabel.textContent = `x${mult}`;
-      comboStreakLabel.textContent = `${comboStreak} seguidos`;
-    }
-
-    function bumpCombo(steps = 1) {
-      if (!comboEnabled) return 1;
-      comboStreak += Math.max(1, Number(steps) || 1);
-      if (comboTimer) clearTimeout(comboTimer);
-      comboTimer = setTimeout(() => { comboStreak = 0; updateComboUI(); }, 15000);
-      updateComboUI();
-      return getComboMultiplier();
-    }
-
-    btnComboToggle.addEventListener("click", () => {
-      comboEnabled = !comboEnabled;
-      if (!comboEnabled) comboStreak = 0;
-      updateComboUI();
-      showToast(comboEnabled ? "Modo Combo ativado! 🔥" : "Modo Combo desativado", "ok");
-    });
-
+    // --- ENVIO DE EVENTOS (TRAVA DE MODO PALCO: ZERO COTA FORA DA SESSÃO) ---
     async function sendEvent(payload, okMsg) {
-      if (!room) {
-        showToast("Leia o QR Code da tela novamente", "err");
+      if (!isStageActive()) {
+        showToast("Modo Palco não conectado — nenhuma cota foi enviada!", "err", 3000);
         return false;
       }
       const guest = requireGuestName();
@@ -614,7 +463,54 @@
       }
     }
 
-    // --- ENVIA QUANDO PARAR POR 3s OU NO TETO DE 6s (COMBO EM REAÇÕES E NOTA) ---
+    // --- PONTUAÇÃO (1 NOTA POR VEZ A CADA 3 SEGUNDOS, SEM COMBO) ---
+    const SCORE_COOLDOWN_MS = 3000;
+    let scoreCooldownUntil = 0;
+    let scoreCooldownTimer = null;
+    const btnSendScore = document.getElementById("btn-send-score");
+
+    function startScoreCooldown() {
+      scoreCooldownUntil = Date.now() + SCORE_COOLDOWN_MS;
+      btnSendScore.disabled = true;
+
+      const updateBtn = () => {
+        const remainingMs = scoreCooldownUntil - Date.now();
+        if (remainingMs <= 0) {
+          clearInterval(scoreCooldownTimer);
+          scoreCooldownTimer = null;
+          btnSendScore.disabled = false;
+          btnSendScore.textContent = "⭐ Enviar Nota Agora";
+          return;
+        }
+        const secs = Math.ceil(remainingMs / 1000);
+        btnSendScore.textContent = `⏳ Aguarde ${secs}s...`;
+      };
+
+      updateBtn();
+      if (scoreCooldownTimer) clearInterval(scoreCooldownTimer);
+      scoreCooldownTimer = setInterval(updateBtn, 250);
+    }
+
+    btnSendScore.addEventListener("click", async () => {
+      if (!isStageActive()) {
+        return showToast("Leia o QR Code do Modo Palco primeiro (nenhuma cota gasta)", "err");
+      }
+      if (!requireGuestName()) return;
+
+      if (Date.now() < scoreCooldownUntil) {
+        const secs = Math.ceil((scoreCooldownUntil - Date.now()) / 1000);
+        return showToast(`Aguarde ${secs}s para enviar outra nota`, "info", 1800);
+      }
+
+      const score = Number(scoreSlider.value);
+      startScoreCooldown();
+      await sendEvent(
+        { type: "score", score },
+        `⭐ Nota ${score} enviada para o telão!`
+      );
+    });
+
+    // --- REAÇÕES (ENVIO ÚNICO A CADA 3s PARADO / TETO 6s) ---
     const IDLE_SEND_MS = 3000;
     const MAX_WAIT_MS = 6000;
     const REACT_COOLDOWN_MS = 250;
@@ -627,24 +523,24 @@
       if (entry.idleTimer) clearTimeout(entry.idleTimer);
       if (entry.maxTimer) clearTimeout(entry.maxTimer);
 
-      const mult = bumpCombo(Math.min(entry.count, 3));
       const count = entry.count;
-      const extra = comboEnabled && mult > 1 ? ` · Combo x${mult}` : "";
-      const labelComCombo = count > 1
+      const labelFinal = count > 1
         ? `${entry.label} ${count}x!`
         : entry.label;
 
       sendEvent(
-        { type: "reaction", emoji: entry.emoji, label: labelComCombo, combo: mult, count },
+        { type: "reaction", emoji: entry.emoji, label: labelFinal, count },
         count > 1
-          ? `${entry.emoji} x${count} Enviado para o telão!${extra}`
-          : `${entry.emoji} Enviado para o telão!${extra}`
+          ? `${entry.emoji} x${count} enviado para o telão!`
+          : `${entry.emoji} enviado para o telão!`
       );
     }
 
     document.querySelectorAll(".btn-react").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (!room) return showToast("Leia o QR Code da tela novamente", "err");
+        if (!isStageActive()) {
+          return showToast("Leia o QR Code do Modo Palco primeiro (nenhuma cota gasta)", "err");
+        }
         if (!requireGuestName()) return;
 
         const emoji = btn.dataset.react || "👏";
@@ -664,13 +560,13 @@
             idleTimer: setTimeout(() => flushReactionBatch(key), IDLE_SEND_MS),
             maxTimer: setTimeout(() => flushReactionBatch(key), MAX_WAIT_MS)
           });
-          showToast(`${emoji} Combo carregando... Continue tocando ou aguarde!`, "info", 3200);
+          showToast(`${emoji} Enviando em instantes...`, "info", 3200);
         } else {
           existing.count += 1;
           existing.lastClick = now;
           clearTimeout(existing.idleTimer);
           existing.idleTimer = setTimeout(() => flushReactionBatch(key), IDLE_SEND_MS);
-          showToast(`${emoji} Combo x${existing.count} carregando... Continue tocando ou aguarde!`, "info", 3200);
+          showToast(`${emoji} x${existing.count} na fila...`, "info", 3200);
         }
 
         btn.classList.add("cooling");
@@ -678,65 +574,11 @@
       });
     });
 
-    // --- PONTUAÇÃO (SOMA O COMBO NA PRÓPRIA NOTA, 1 ÚNICA REQUISIÇÃO) ---
-    let scorePending = null;
-
-    function flushScoreBatch() {
-      if (!scorePending) return;
-      const entry = scorePending;
-      scorePending = null;
-      if (entry.idleTimer) clearTimeout(entry.idleTimer);
-      if (entry.maxTimer) clearTimeout(entry.maxTimer);
-
-      const mult = bumpCombo(Math.min(entry.count, 3));
-      const baseScore = entry.score;
-
-      // Calcula a nota já somada pelo combo antes de enviar (1 única requisição)
-      const totalScore = comboEnabled && entry.count > 1
-        ? baseScore * entry.count
-        : baseScore;
-
-      const extra = comboEnabled && entry.count > 1
-        ? ` · Combo ${entry.count}x (Total: ${totalScore} pts)!`
-        : "";
-
-      const guestComCombo = entry.count > 1
-        ? `${nameEl.value.trim()} (${entry.count}x)`
-        : nameEl.value.trim();
-
-      sendEvent(
-        { type: "score", score: totalScore, combo: mult, count: entry.count, guest: guestComCombo },
-        entry.count > 1
-          ? `⭐ ${entry.count}x nota ${baseScore} = ${totalScore} pts enviados!${extra}`
-          : `⭐ Nota ${baseScore} enviada para o telão!${extra}`
-      );
-    }
-
-    document.getElementById("btn-send-score").addEventListener("click", () => {
-      if (!room) return showToast("Leia o QR Code da tela novamente", "err");
-      if (!requireGuestName()) return;
-
-      const score = Number(scoreSlider.value);
-
-      if (!scorePending) {
-        scorePending = {
-          score,
-          count: 1,
-          idleTimer: setTimeout(flushScoreBatch, IDLE_SEND_MS),
-          maxTimer: setTimeout(flushScoreBatch, MAX_WAIT_MS)
-        };
-        showToast(`⭐ Nota ${score} na fila — combo carregando!`, "info", 3200);
-      } else {
-        scorePending.score = score;
-        scorePending.count += 1;
-        clearTimeout(scorePending.idleTimer);
-        scorePending.idleTimer = setTimeout(flushScoreBatch, IDLE_SEND_MS);
-        showToast(`⭐ Nota ${score} · Combo x${scorePending.count} carregando!`, "info", 3200);
-      }
-    });
-
+    // --- FILA DE MÚSICAS ---
     document.getElementById("btn-add-queue").addEventListener("click", () => {
-      if (!room) return showToast("Leia o QR Code da tela novamente", "err");
+      if (!isStageActive()) {
+        return showToast("Leia o QR Code do Modo Palco primeiro (nenhuma cota gasta)", "err");
+      }
       if (!requireGuestName()) return;
 
       const raw = songQueryInput.value.trim();
@@ -747,8 +589,6 @@
       songQueryInput.value = "";
       updatePreview();
     });
-
-    updateComboUI();
   </script>
 </body>
 </html>
