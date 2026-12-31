@@ -97,9 +97,11 @@
       padding: 12px 6px; border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.35);
       background: rgba(30, 41, 59, 0.85); color: #fff; font-size: 11.5px; font-weight: 700;
       display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
     }
     .btn-react span.emoji { font-size: 24px; }
     .btn-react:active { background: rgba(56, 189, 248, 0.25); transform: scale(0.95); }
+    .btn-react.cooling { opacity: 0.72; }
     .score-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .score-val { font-size: 28px; font-weight: 900; color: #facc15; min-width: 56px; text-align: center; }
     input[type="range"] { flex: 1; accent-color: #facc15; height: 8px; }
@@ -195,9 +197,11 @@
 
   <script>
     const params = new URLSearchParams(window.location.search);
-    const room = params.get("room") || "";
+    const room = (params.get("room") || "").trim();
     const apiBase = (params.get("api") || "https://karaokemusicpro-api.enoque-paulino-leite.workers.dev").replace(/\/$/, "");
-    document.getElementById("room-label").textContent = room ? `Sessão exclusiva: ${room}` : "Sessão inválida (leia o QR Code novamente)";
+    document.getElementById("room-label").textContent = room
+      ? `Sessão exclusiva: ${room}`
+      : "Sessão inválida (leia o QR Code novamente)";
 
     const nameEl = document.getElementById("guest-name");
     const savedName = localStorage.getItem("kmp_guest_name");
@@ -206,15 +210,17 @@
 
     const scoreSlider = document.getElementById("score-slider");
     const scoreVal = document.getElementById("score-val");
-    scoreSlider.addEventListener("input", () => scoreVal.textContent = scoreSlider.value);
+    scoreSlider.addEventListener("input", () => { scoreVal.textContent = scoreSlider.value; });
 
     const toast = document.getElementById("toast");
+    let toastTimer = null;
     function showToast(msg, ok = true) {
       toast.textContent = msg;
       toast.style.borderColor = ok ? "#4ade80" : "#f87171";
       toast.style.color = ok ? "#4ade80" : "#f87171";
       toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2300);
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
     }
 
     function extractVideoId(input) {
@@ -290,9 +296,9 @@
       comboStreakLabel.textContent = `${comboStreak} seguidos`;
     }
 
-    function bumpCombo() {
+    function bumpCombo(steps = 1) {
       if (!comboEnabled) return 1;
-      comboStreak += 1;
+      comboStreak += Math.max(1, Number(steps) || 1);
       if (comboTimer) clearTimeout(comboTimer);
       comboTimer = setTimeout(() => { comboStreak = 0; updateComboUI(); }, 15000);
       updateComboUI();
@@ -307,20 +313,82 @@
     });
 
     async function sendEvent(payload, okMsg) {
-      if (!room) return showToast("Leia o QR Code da tela novamente", false);
+      if (!room) {
+        showToast("Leia o QR Code da tela novamente", false);
+        return false;
+      }
       const guest = (nameEl.value || "").trim() || "Convidado";
       try {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 8000);
         const res = await fetch(`${apiBase}/stage/${encodeURIComponent(room)}/event`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...payload, guest })
+          body: JSON.stringify({ ...payload, guest }),
+          signal: controller.signal
         });
+        clearTimeout(timeout);
         if (!res.ok) throw new Error("Falha no envio");
-        showToast(okMsg);
-      } catch (e) {
+        if (okMsg) showToast(okMsg);
+        return true;
+      } catch (_) {
         showToast("Sem conexão com o palco", false);
+        return false;
       }
     }
+
+    // --- AGRUPAMENTO / LIMITE DE REAÇÕES (SEM MEXER NA EXTENSÃO) ---
+    const REACT_BATCH_MS = 1500;
+    const REACT_COOLDOWN_MS = 350;
+    const reactionQueue = new Map();
+
+    function flushReactionBatch(key) {
+      const entry = reactionQueue.get(key);
+      if (!entry) return;
+      reactionQueue.delete(key);
+      if (entry.timer) clearTimeout(entry.timer);
+
+      const mult = bumpCombo(Math.min(entry.count, 3));
+      const count = entry.count;
+      const extra = comboEnabled && mult > 1 ? ` · x${mult}` : "";
+
+      sendEvent(
+        { type: "reaction", emoji: entry.emoji, label: entry.label, combo: mult, count },
+        count > 1 ? `${entry.emoji} x${count} Enviado!${extra}` : `${entry.emoji} Enviado!${extra}`
+      );
+    }
+
+    document.querySelectorAll(".btn-react").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!room) return showToast("Leia o QR Code da tela novamente", false);
+
+        const emoji = btn.dataset.react || "👏";
+        const label = btn.dataset.label || "";
+        const key = `${emoji}::${label}`;
+        const now = Date.now();
+        const existing = reactionQueue.get(key);
+
+        if (existing && now - existing.lastClick < REACT_COOLDOWN_MS) return;
+
+        if (!existing) {
+          reactionQueue.set(key, {
+            emoji,
+            label,
+            count: 1,
+            lastClick: now,
+            timer: setTimeout(() => flushReactionBatch(key), REACT_BATCH_MS)
+          });
+          showToast(`${emoji} na fila...`);
+        } else {
+          existing.count += 1;
+          existing.lastClick = now;
+          showToast(`${emoji} x${existing.count} na fila...`);
+        }
+
+        btn.classList.add("cooling");
+        setTimeout(() => btn.classList.remove("cooling"), REACT_COOLDOWN_MS);
+      });
+    });
 
     document.getElementById("btn-add-queue").addEventListener("click", () => {
       const q = songQueryInput.value.trim();
@@ -332,18 +400,10 @@
     });
 
     document.getElementById("btn-send-score").addEventListener("click", () => {
-      const mult = bumpCombo();
+      const mult = bumpCombo(1);
       const score = Number(scoreSlider.value);
       const extra = comboEnabled && mult > 1 ? ` (COMBO x${mult}!)` : "";
       sendEvent({ type: "score", score, combo: mult }, `Nota ${score} enviada!${extra} ⭐`);
-    });
-
-    document.querySelectorAll(".btn-react").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const mult = bumpCombo();
-        const extra = comboEnabled && mult > 1 ? ` · x${mult}` : "";
-        sendEvent({ type: "reaction", emoji: btn.dataset.react, label: btn.dataset.label, combo: mult }, `${btn.dataset.react} Enviado!${extra}`);
-      });
     });
 
     updateComboUI();
