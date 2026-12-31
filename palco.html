@@ -20,7 +20,7 @@
       display: flex;
       justify-content: center;
     }
-    .app { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 14px; padding-bottom: 28px; }
+    .app { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 14px; padding-bottom: 40px; }
     .header {
       text-align: center; padding: 16px 14px; border-radius: 18px;
       background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(56, 189, 248, 0.45);
@@ -140,10 +140,34 @@
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
       background: rgba(15, 23, 42, 0.96); border: 1px solid #4ade80; color: #4ade80;
       padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
-      opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 99;
-      text-align: center; max-width: 90vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      opacity: 0; pointer-events: none; transition: opacity 0.18s; z-index: 99;
+      text-align: center; max-width: 92vw;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
     .toast.show { opacity: 1; }
+
+    /* POPUP DE NOME OBRIGATÓRIO */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none; align-items: center; justify-content: center;
+      padding: 20px; z-index: 200;
+      backdrop-filter: blur(4px);
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 340px;
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 18px;
+      padding: 20px 18px;
+      text-align: center;
+      display: flex; flex-direction: column; gap: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+    .modal-icon { font-size: 32px; line-height: 1; }
+    .modal-title { font-size: 17px; font-weight: 800; color: #f8fafc; }
+    .modal-desc { font-size: 13px; color: #cbd5e1; line-height: 1.45; }
   </style>
 </head>
 <body>
@@ -163,7 +187,7 @@
     </div>
 
     <div class="card">
-      <h2>1. Seu Nome</h2>
+      <h2>1. Seu Nome *</h2>
       <input type="text" id="guest-name" placeholder="Digite seu nome (ex: Ana)" maxlength="24" />
     </div>
 
@@ -234,7 +258,17 @@
       </div>
     </div>
   </div>
+
   <div class="toast" id="toast">Enviado!</div>
+
+  <div class="modal-backdrop" id="name-modal" role="dialog" aria-modal="true" aria-labelledby="name-modal-title">
+    <div class="modal-box">
+      <div class="modal-icon">✍️</div>
+      <div class="modal-title" id="name-modal-title">Digite seu nome primeiro</div>
+      <div class="modal-desc">Para enviar músicas, notas ou reações para o telão, insira seu nome no campo <strong>1. Seu Nome</strong>.</div>
+      <button type="button" class="btn btn-primary" id="btn-name-modal-ok">Digitar meu nome</button>
+    </div>
+  </div>
 
   <script>
     const params = new URLSearchParams(window.location.search);
@@ -255,14 +289,46 @@
 
     const toast = document.getElementById("toast");
     let toastTimer = null;
-    function showToast(msg, ok = true) {
+    function showToast(msg, tone = "ok", duration = 2600) {
+      const palette = {
+        ok: { border: "#4ade80", color: "#4ade80" },
+        info: { border: "#facc15", color: "#fde047" },
+        err: { border: "#f87171", color: "#f87171" }
+      };
+      const c = palette[tone] || (tone === false ? palette.err : palette.ok);
       toast.textContent = msg;
-      toast.style.borderColor = ok ? "#4ade80" : "#f87171";
-      toast.style.color = ok ? "#4ade80" : "#f87171";
+      toast.style.borderColor = c.border;
+      toast.style.color = c.color;
       toast.classList.add("show");
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), duration);
     }
+
+    // --- POPUP DE NOME OBRIGATÓRIO ---
+    const nameModal = document.getElementById("name-modal");
+    const btnNameModalOk = document.getElementById("btn-name-modal-ok");
+
+    function requireGuestName() {
+      const guest = (nameEl.value || "").trim();
+      if (!guest) {
+        nameModal.classList.add("show");
+        return "";
+      }
+      return guest;
+    }
+
+    btnNameModalOk.addEventListener("click", () => {
+      nameModal.classList.remove("show");
+      nameEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => nameEl.focus(), 180);
+    });
+
+    nameModal.addEventListener("click", (e) => {
+      if (e.target === nameModal) {
+        nameModal.classList.remove("show");
+        nameEl.focus();
+      }
+    });
 
     // --- BOTÃO DE DÚVIDA ---
     const btnHelpToggle = document.getElementById("btn-help-toggle");
@@ -337,12 +403,12 @@
           songQueryInput.value = text.trim();
           updatePreview();
           const vid = extractVideoId(songQueryInput.value);
-          showToast(vid ? "Vídeo reconhecido! Toque em Enviar p/ Fila." : "Texto colado!");
+          showToast(vid ? "Vídeo reconhecido! Toque em Enviar p/ Fila." : "Texto colado!", "ok");
           return;
         }
       } catch (_) {}
       songQueryInput.focus();
-      showToast("Segure no campo para colar o link", false);
+      showToast("Segure no campo para colar o link", "err");
     });
 
     document.getElementById("btn-search-yt").addEventListener("click", () => {
@@ -351,7 +417,7 @@
         ? `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`
         : "https://www.youtube.com/";
       window.open(ytUrl, "_blank", "noopener,noreferrer");
-      showToast("Copie o link do vídeo e volte aqui!");
+      showToast("Copie o link do vídeo e volte aqui!", "info");
     });
 
     // --- MODO COMBO ---
@@ -391,15 +457,22 @@
       comboEnabled = !comboEnabled;
       if (!comboEnabled) comboStreak = 0;
       updateComboUI();
-      showToast(comboEnabled ? "Modo Combo ativado! 🔥" : "Modo Combo desativado");
+      showToast(comboEnabled ? "Modo Combo ativado! 🔥" : "Modo Combo desativado", "ok");
     });
 
     async function sendEvent(payload, okMsg) {
       if (!room) {
-        showToast("Leia o QR Code da tela novamente", false);
+        showToast("Leia o QR Code da tela novamente", "err");
         return false;
       }
-      const guest = (nameEl.value || "").trim() || "Convidado";
+      const guest = requireGuestName();
+      if (!guest) return false;
+
+      if (payload.type === "queue" && !(payload.query || "").trim()) {
+        showToast("Cole um link ou digite o nome da música", "err");
+        return false;
+      }
+
       try {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 8000);
@@ -411,38 +484,41 @@
         });
         clearTimeout(timeout);
         if (!res.ok) throw new Error("Falha no envio");
-        if (okMsg) showToast(okMsg);
+        if (okMsg) showToast(okMsg, "ok");
         return true;
       } catch (_) {
-        showToast("Sem conexão com o palco", false);
+        showToast("Sem conexão com o palco", "err");
         return false;
       }
     }
 
-    // --- AGRUPAMENTO / LIMITE DE REAÇÕES (SEM MEXER NA EXTENSÃO) ---
-    const REACT_BATCH_MS = 3000;
-    const REACT_COOLDOWN_MS = 350;
+    // --- ENVIA QUANDO PARAR POR 3s OU NO TETO DE 6s (COMBO EM REAÇÕES E NOTA) ---
+    const IDLE_SEND_MS = 3000;
+    const MAX_WAIT_MS = 6000;
+    const REACT_COOLDOWN_MS = 250;
     const reactionQueue = new Map();
 
     function flushReactionBatch(key) {
       const entry = reactionQueue.get(key);
       if (!entry) return;
       reactionQueue.delete(key);
-      if (entry.timer) clearTimeout(entry.timer);
+      if (entry.idleTimer) clearTimeout(entry.idleTimer);
+      if (entry.maxTimer) clearTimeout(entry.maxTimer);
 
       const mult = bumpCombo(Math.min(entry.count, 3));
       const count = entry.count;
-      const extra = comboEnabled && mult > 1 ? ` · x${mult}` : "";
+      const extra = comboEnabled && mult > 1 ? ` · Combo x${mult}` : "";
 
       sendEvent(
         { type: "reaction", emoji: entry.emoji, label: entry.label, combo: mult, count },
-        count > 1 ? `${entry.emoji} x${count} Enviado!${extra}` : `${entry.emoji} Enviado!${extra}`
+        count > 1 ? `${entry.emoji} x${count} Enviado para o telão!${extra}` : `${entry.emoji} Enviado para o telão!${extra}`
       );
     }
 
     document.querySelectorAll(".btn-react").forEach((btn) => {
       btn.addEventListener("click", () => {
-        if (!room) return showToast("Leia o QR Code da tela novamente", false);
+        if (!room) return showToast("Leia o QR Code da tela novamente", "err");
+        if (!requireGuestName()) return;
 
         const emoji = btn.dataset.react || "👏";
         const label = btn.dataset.label || "";
@@ -458,13 +534,16 @@
             label,
             count: 1,
             lastClick: now,
-            timer: setTimeout(() => flushReactionBatch(key), REACT_BATCH_MS)
+            idleTimer: setTimeout(() => flushReactionBatch(key), IDLE_SEND_MS),
+            maxTimer: setTimeout(() => flushReactionBatch(key), MAX_WAIT_MS)
           });
-          showToast(`${emoji} na fila...`);
+          showToast(`${emoji} Combo carregando... Continue tocando ou aguarde!`, "info", 3200);
         } else {
           existing.count += 1;
           existing.lastClick = now;
-          showToast(`${emoji} x${existing.count} na fila...`);
+          clearTimeout(existing.idleTimer);
+          existing.idleTimer = setTimeout(() => flushReactionBatch(key), IDLE_SEND_MS);
+          showToast(`${emoji} Combo x${existing.count} carregando... Continue tocando ou aguarde!`, "info", 3200);
         }
 
         btn.classList.add("cooling");
@@ -472,21 +551,58 @@
       });
     });
 
+    // --- PONTUAÇÃO (MESMA LÓGICA 3s PARADO / TETO 6s, SEM TRAVAR CLIQUES) ---
+    let scorePending = null;
+
+    function flushScoreBatch() {
+      if (!scorePending) return;
+      const entry = scorePending;
+      scorePending = null;
+      if (entry.idleTimer) clearTimeout(entry.idleTimer);
+      if (entry.maxTimer) clearTimeout(entry.maxTimer);
+
+      const mult = bumpCombo(Math.min(entry.count, 3));
+      const extra = comboEnabled && mult > 1 ? ` · Combo x${mult}!` : "";
+      sendEvent(
+        { type: "score", score: entry.score, combo: mult },
+        `⭐ Nota ${entry.score} enviada para o telão!${extra}`
+      );
+    }
+
+    document.getElementById("btn-send-score").addEventListener("click", () => {
+      if (!room) return showToast("Leia o QR Code da tela novamente", "err");
+      if (!requireGuestName()) return;
+
+      const score = Number(scoreSlider.value);
+
+      if (!scorePending) {
+        scorePending = {
+          score,
+          count: 1,
+          idleTimer: setTimeout(flushScoreBatch, IDLE_SEND_MS),
+          maxTimer: setTimeout(flushScoreBatch, MAX_WAIT_MS)
+        };
+        showToast(`⭐ Nota ${score} na fila — combo carregando!`, "info", 3200);
+      } else {
+        scorePending.score = score;
+        scorePending.count += 1;
+        clearTimeout(scorePending.idleTimer);
+        scorePending.idleTimer = setTimeout(flushScoreBatch, IDLE_SEND_MS);
+        showToast(`⭐ Nota ${score} · Combo x${scorePending.count} carregando!`, "info", 3200);
+      }
+    });
+
     document.getElementById("btn-add-queue").addEventListener("click", () => {
+      if (!room) return showToast("Leia o QR Code da tela novamente", "err");
+      if (!requireGuestName()) return;
+
       const raw = songQueryInput.value.trim();
-      if (!raw) return showToast("Cole um link ou digite o nome da música", false);
+      if (!raw) return showToast("Cole um link ou digite o nome da música", "err");
       const videoId = extractVideoId(raw);
       const queryToSend = (videoId && resolvedVideoId === videoId && resolvedTitle) ? resolvedTitle : raw;
       sendEvent({ type: "queue", query: queryToSend, videoId }, "Música enviada para a fila! 🎵");
       songQueryInput.value = "";
       updatePreview();
-    });
-
-    document.getElementById("btn-send-score").addEventListener("click", () => {
-      const mult = bumpCombo(1);
-      const score = Number(scoreSlider.value);
-      const extra = comboEnabled && mult > 1 ? ` (COMBO x${mult}!)` : "";
-      sendEvent({ type: "score", score, combo: mult }, `Nota ${score} enviada!${extra} ⭐`);
     });
 
     updateComboUI();
