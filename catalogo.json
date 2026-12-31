@@ -1,0 +1,131 @@
+import json
+import subprocess
+import sys
+
+# Links diretos enviados por você (duplicados serão ignorados automaticamente)
+FONTES_YOUTUBE = [
+    "https://www.youtube.com/watch?v=u2FOGNSJfX8",
+    "https://www.youtube.com/watch?v=KJnYKOU2jD8",
+    "https://www.youtube.com/watch?v=bgUg5jgpQGQ",
+    "https://www.youtube.com/watch?v=HW7_r-BLYKE",
+    "https://www.youtube.com/watch?v=gNFWWNFmgJE",
+    "https://www.youtube.com/watch?v=xFN1kAW4xqk",
+    "https://www.youtube.com/watch?v=1svdQt0Eu_Q",
+    "https://www.youtube.com/watch?v=J-Lj9d5XRcc",
+    "https://www.youtube.com/watch?v=D1GDDvrfnfc",
+    "https://www.youtube.com/watch?v=B1zc1M1n3lI",
+    "https://www.youtube.com/watch?v=1YXCbXj0V6o",
+    "https://www.youtube.com/watch?v=dc6oADkbQSw",
+    "https://www.youtube.com/watch?v=5AXDEO2LHq0",
+    "https://www.youtube.com/watch?v=zUOaDzTmpNA",
+    "https://www.youtube.com/watch?v=YyFd_dXy494",
+    "https://www.youtube.com/watch?v=HDMfJjhaMdE",
+    "https://www.youtube.com/watch?v=IsRkz3XPtOc",
+    "https://www.youtube.com/watch?v=Inf2ebgBH7c",
+    "https://www.youtube.com/watch?v=M5uBuVDB__k",
+    "https://www.youtube.com/watch?v=aDA2cb0IoPk",
+    "https://www.youtube.com/watch?v=HPdNBAwYomw",
+    "https://www.youtube.com/watch?v=SdkWBHLHTgg",
+    "https://www.youtube.com/watch?v=xv1XhH5OQ9g",
+    "https://www.youtube.com/watch?v=HrdDc0no4Jw",
+    "https://www.youtube.com/watch?v=FeIRXyZ-QLg",
+    "https://www.youtube.com/watch?v=hJScS3cysNM",
+    "https://www.youtube.com/watch?v=l3iEnBThkIc",
+    "https://www.youtube.com/watch?v=N3NdbP6UqgI",
+    "https://www.youtube.com/watch?v=owHDrZbRuns",
+    "https://www.youtube.com/watch?v=Og5apN1cPhE",
+    "https://www.youtube.com/watch?v=yJxWZzhSVIY",
+    "https://www.youtube.com/watch?v=SZwGYqXA3cI",
+    "https://www.youtube.com/watch?v=Q0Nl7jqw93g",
+    "https://www.youtube.com/watch?v=U5YokDW7v5M",
+    "https://www.youtube.com/watch?v=M_dcItkmZeo",
+    "https://www.youtube.com/watch?v=zJSJMZDOP5I",
+    "https://www.youtube.com/watch?v=SvQCcxVfVY8",
+    "https://www.youtube.com/watch?v=iNh-ehGXcS0",
+    "https://www.youtube.com/watch?v=YKrneUOG7WI",
+    "https://www.youtube.com/watch?v=tt2i8WCyj0Q",
+    "https://www.youtube.com/watch?v=qtZ34bsBDsg",
+    "https://www.youtube.com/watch?v=Df4YFz7a7DU",
+    "https://www.youtube.com/watch?v=KesxTHw9DnQ",
+    "https://www.youtube.com/watch?v=sZLxNOpPDbU",
+    "https://www.youtube.com/watch?v=nT9iPdIpG3Y",
+    "https://www.youtube.com/watch?v=hqoQRZMgaVw",
+    "https://www.youtube.com/watch?v=eLa3ZALKwJs",
+    "https://www.youtube.com/watch?v=FFyaRplPYcI",
+    "https://www.youtube.com/watch?v=mG2RgKb-ULo",
+    "https://www.youtube.com/watch?v=ec8E__YZZjc",
+    "https://www.youtube.com/watch?v=7C89WXRdbNU",
+    "https://www.youtube.com/watch?v=SfxgZQygVUg",
+    "https://www.youtube.com/watch?v=6rmb0ukJf_w",
+    "https://www.youtube.com/watch?v=8_u14PvKRcg",
+    "https://www.youtube.com/watch?v=1w7OgIMMRc4",
+    "https://www.youtube.com/watch?v=vx2u5uUu3DE",
+    "https://www.youtube.com/watch?v=dbv_lKv82ns",
+    "https://www.youtube.com/watch?v=lDK9QqIzhwk",
+    "https://www.youtube.com/watch?v=9BMwcO6_hyA",
+    "https://www.youtube.com/watch?v=qi3wgHnuKwc",
+    "https://www.youtube.com/watch?v=n4RjJKxsamQ",
+    "https://www.youtube.com/watch?v=inVkPdlInlQ",
+    "https://www.youtube.com/watch?v=cRbxcVJBdoQ",
+    "https://www.youtube.com/watch?v=0ZF5em0MTwY",
+]
+
+# Ou use playlists prontas (muito mais rápido e traz centenas de vídeos de uma vez):
+# Exemplo: "https://www.youtube.com/playlist?list=PLxxxxxxxxxxxx"
+
+LIMITE_POR_FONTE = 500  # Ajuste conforme desejar
+ARQUIVO_SAIDA = "catalogo.json"
+
+def coletar_videos(url, limite):
+    cmd = [
+        sys.executable, "-m", "yt_dlp",
+        "--flat-playlist",
+        "--dump-json",
+        "--playlist-end", str(limite),
+        "--no-warnings",
+        url
+    ]
+    print(f"Coletando de: {url} ...")
+    process = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8")
+    encontrados = []
+    for linha in process.stdout:
+        linha = linha.strip()
+        if not linha:
+            continue
+        try:
+            data = json.loads(linha)
+            vid = data.get("id")
+            title = data.get("title")
+            channel = data.get("channel") or data.get("uploader") or "Karaokê YouTube"
+            if vid and title:
+                encontrados.append({
+                    "id": vid,
+                    "title": title,
+                    "channel": channel
+                })
+        except Exception:
+            continue
+    process.wait()
+    return encontrados
+
+def main():
+    vistos = set()
+    catalogo = []
+
+    for fonte in FONTES_YOUTUBE:
+        itens = coletar_videos(fonte, LIMITE_POR_FONTE)
+        novos = 0
+        for item in itens:
+            if item["id"] not in vistos:
+                vistos.add(item["id"])
+                catalogo.append(item)
+                novos += 1
+        print(f"  -> +{novos} músicas novas adicionadas (Total: {len(catalogo)})")
+
+    with open(ARQUIVO_SAIDA, "w", encoding="utf-8") as f:
+        json.dump(catalogo, f, ensure_ascii=False, indent=2)
+
+    print(f"\nPronto! Arquivo '{ARQUIVO_SAIDA}' gerado com {len(catalogo)} músicas reais.")
+
+if __name__ == "__main__":
+    main()
