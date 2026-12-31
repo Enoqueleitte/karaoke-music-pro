@@ -5,7 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Karaokê Music Pro — Palco ao Vivo</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      touch-action: manipulation;
+    }
     body {
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       background: radial-gradient(circle at top, #172554 0%, #090e1a 60%, #050811 100%);
@@ -46,17 +51,19 @@
     input[type="text"] {
       width: 100%; padding: 12px; border-radius: 10px;
       border: 1px solid rgba(56, 189, 248, 0.35); background: #0b1224;
-      color: #fff; font-size: 14px; outline: none;
+      color: #fff; font-size: 16px; outline: none;
     }
     input[type="text"]:focus { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2); }
     .row { display: flex; gap: 8px; }
     .row input[type="text"] { flex: 1; }
+    button { touch-action: manipulation; }
     .btn {
       width: 100%; padding: 12px 14px; border: none; border-radius: 12px;
-      font-size: 14px; font-weight: 800; cursor: pointer; transition: transform 0.1s;
+      font-size: 14px; font-weight: 800; cursor: pointer; transition: opacity 0.1s;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      user-select: none; -webkit-user-select: none;
     }
-    .btn:active { transform: scale(0.97); }
+    .btn:active { opacity: 0.85; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-sm { width: auto; padding: 10px 14px; font-size: 13px; white-space: nowrap; }
     .btn-primary { background: linear-gradient(90deg, #06b6d4, #3b82f6); color: #0b1120; }
@@ -65,6 +72,19 @@
       background: rgba(30, 41, 59, 0.9); color: #e2e8f0;
       border: 1px solid rgba(56, 189, 248, 0.35); font-size: 12.5px; padding: 10px 12px;
     }
+    .btn-help {
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      border: 1px solid rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc; cursor: pointer; white-space: nowrap;
+    }
+    .help-box {
+      display: none; padding: 10px 12px; border-radius: 12px;
+      background: rgba(11, 18, 36, 0.95); border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 12px; color: #cbd5e1; line-height: 1.5;
+    }
+    .help-box.show { display: block; }
+    .help-box ol { padding-left: 18px; margin-top: 4px; display: flex; flex-direction: column; gap: 3px; }
+    .help-box strong { color: #f8fafc; }
     .btn-combo {
       padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
       border: 1px solid rgba(250, 204, 21, 0.4); background: rgba(250, 204, 21, 0.12);
@@ -93,39 +113,25 @@
     .preview-title { font-size: 12.5px; font-weight: 700; color: #4ade80; }
     .preview-sub { font-size: 11px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
     .preview-author { font-size: 10.5px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
-    .helper { font-size: 11.5px; color: #94a3b8; line-height: 1.45; }
-    .quick-wrap { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
-    .quick-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
-    .quick-tab {
-      padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
-      border: 1px solid rgba(148, 163, 184, 0.3); background: rgba(30, 41, 59, 0.7);
-      color: #cbd5e1; cursor: pointer; white-space: nowrap;
+    .reactions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
     }
-    .quick-tab.active {
-      background: rgba(56, 189, 248, 0.2); border-color: #38bdf8; color: #7dd3fc;
-    }
-    .quick-list { display: flex; flex-direction: column; gap: 6px; max-height: 180px; overflow-y: auto; }
-    .quick-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 10px; border-radius: 10px; background: rgba(11, 18, 36, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-    }
-    .quick-meta { flex: 1; min-width: 0; }
-    .quick-title { font-size: 12px; font-weight: 700; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .quick-sub { font-size: 10.5px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .quick-btn {
-      width: auto; padding: 6px 10px; border-radius: 8px; font-size: 11.5px;
-      background: linear-gradient(90deg, #06b6d4, #3b82f6); color: #0b1120; flex-shrink: 0;
-    }
-    .reactions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .btn-react {
+      width: 100%;
+      min-height: 76px;
       padding: 12px 6px; border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.35);
       background: rgba(30, 41, 59, 0.85); color: #fff; font-size: 11.5px; font-weight: 700;
-      display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
-      transition: opacity 0.15s, transform 0.1s;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      cursor: pointer;
+      transition: background-color 0.12s, opacity 0.12s;
+      user-select: none; -webkit-user-select: none;
+      touch-action: manipulation;
     }
-    .btn-react span.emoji { font-size: 24px; }
-    .btn-react:active { background: rgba(56, 189, 248, 0.25); transform: scale(0.95); }
+    .btn-react span.emoji { font-size: 24px; line-height: 1; pointer-events: none; }
+    .btn-react:active { background: rgba(56, 189, 248, 0.28); }
     .btn-react.cooling { opacity: 0.72; }
     .score-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .score-val { font-size: 28px; font-weight: 900; color: #facc15; min-width: 56px; text-align: center; }
@@ -135,7 +141,7 @@
       background: rgba(15, 23, 42, 0.96); border: 1px solid #4ade80; color: #4ade80;
       padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
       opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 99;
-      text-align: center; max-width: 90vw;
+      text-align: center; max-width: 90vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .toast.show { opacity: 1; }
   </style>
@@ -162,7 +168,20 @@
     </div>
 
     <div class="card">
-      <h2>2. Pedir Música na Fila</h2>
+      <div class="card-head">
+        <h2>2. Pedir Música na Fila</h2>
+        <button type="button" class="btn-help" id="btn-help-toggle">❓ Como pedir?</button>
+      </div>
+
+      <div class="help-box" id="help-box">
+        <strong>Como colocar uma música do YouTube na fila:</strong>
+        <ol>
+          <li>Digite o nome da música (ex: <em>Evidências karaokê</em>) e toque em <strong>🔎 Buscar no YouTube</strong>.</li>
+          <li>Escolha o vídeo no YouTube e toque em <strong>Compartilhar → Copiar link</strong>.</li>
+          <li>Volte para esta tela, toque em <strong>📋 Colar</strong> (ou segure no campo e cole).</li>
+          <li>Confira a miniatura e o título e toque em <strong>➕ Enviar p/ Fila</strong>.</li>
+        </ol>
+      </div>
 
       <div class="row">
         <input type="text" id="song-query" placeholder="Cole o link do YouTube ou nome da música" />
@@ -181,15 +200,6 @@
       <div class="row">
         <button type="button" class="btn btn-ghost" id="btn-search-yt">🔎 Buscar no YouTube</button>
         <button type="button" class="btn btn-primary" id="btn-add-queue">➕ Enviar p/ Fila</button>
-      </div>
-
-      <div class="helper">
-        Toque em <strong>Buscar no YouTube</strong>, escolha o vídeo, copie o link e cole aqui — o <strong>título e a miniatura</strong> aparecem automaticamente sem gastar cota.
-      </div>
-
-      <div class="quick-wrap">
-        <div class="quick-tabs" id="quick-tabs"></div>
-        <div class="quick-list" id="quick-list"></div>
       </div>
     </div>
 
@@ -254,82 +264,20 @@
       toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
     }
 
+    // --- BOTÃO DE DÚVIDA ---
+    const btnHelpToggle = document.getElementById("btn-help-toggle");
+    const helpBox = document.getElementById("help-box");
+    btnHelpToggle.addEventListener("click", () => {
+      const open = helpBox.classList.toggle("show");
+      btnHelpToggle.textContent = open ? "✕ Fechar ajuda" : "❓ Como pedir?";
+    });
+
     function extractVideoId(input) {
       const m = (input || "").match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{6,})/);
       return m ? m[1] : "";
     }
 
-    // --- CATÁLOGO LOCAL RÁPIDO (0 REQUESTS NO WORKER) ---
-    // Adicione ou troque pelos seus links favoritos de karaokê no YouTube
-    const QUICK_SONGS = [
-      { category: "Sugestões", title: "Evidências — Chitãozinho & Xororó (karaokê)", query: "Evidências Chitãozinho e Xororó karaokê", videoId: "" },
-      { category: "Sugestões", title: "Dormi na Praça — Bruno & Marrone (karaokê)", query: "Dormi na Praça Bruno e Marrone karaokê", videoId: "" },
-      { category: "Sugestões", title: "Tempo Perdido — Legião Urbana (karaokê)", query: "Tempo Perdido Legião Urbana karaokê", videoId: "" },
-      { category: "Pagode", title: "Deixa Acontecer — Grupo Revelação (karaokê)", query: "Deixa Acontecer Revelação karaokê", videoId: "" },
-      { category: "Pagode", title: "Tá Escrito — Grupo Revelação (karaokê)", query: "Tá Escrito Revelação karaokê", videoId: "" },
-      { category: "Pop/Rock", title: "Anna Júlia — Los Hermanos (karaokê)", query: "Anna Júlia Los Hermanos karaokê", videoId: "" },
-      { category: "Pop/Rock", title: "Boate Azul (karaokê)", query: "Boate Azul karaokê", videoId: "" }
-    ];
-
-    const quickTabsEl = document.getElementById("quick-tabs");
-    const quickListEl = document.getElementById("quick-list");
-    const categories = [...new Set(QUICK_SONGS.map((s) => s.category))];
-    let activeCategory = categories[0] || "";
-
-    function renderQuickTabs() {
-      quickTabsEl.innerHTML = "";
-      categories.forEach((cat) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "quick-tab" + (cat === activeCategory ? " active" : "");
-        b.textContent = cat;
-        b.addEventListener("click", () => {
-          activeCategory = cat;
-          renderQuickTabs();
-          renderQuickList();
-        });
-        quickTabsEl.appendChild(b);
-      });
-    }
-
-    function renderQuickList() {
-      quickListEl.innerHTML = "";
-      QUICK_SONGS.filter((s) => s.category === activeCategory).forEach((song) => {
-        const row = document.createElement("div");
-        row.className = "quick-item";
-
-        const meta = document.createElement("div");
-        meta.className = "quick-meta";
-        const t = document.createElement("div");
-        t.className = "quick-title";
-        t.textContent = song.title;
-        const sub = document.createElement("div");
-        sub.className = "quick-sub";
-        sub.textContent = song.videoId ? "Link direto pronto" : "Busca rápida no YouTube";
-        meta.appendChild(t);
-        meta.appendChild(sub);
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "btn quick-btn";
-        btn.textContent = song.videoId ? "➕ Fila" : "🔎 Abrir";
-        btn.addEventListener("click", () => {
-          if (song.videoId) {
-            sendEvent({ type: "queue", query: song.title, videoId: song.videoId }, "Música enviada para a fila! 🎵");
-          } else {
-            const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(song.query)}`;
-            window.open(ytUrl, "_blank", "noopener,noreferrer");
-            showToast("Copie o link do vídeo e volte aqui para colar!");
-          }
-        });
-
-        row.appendChild(meta);
-        row.appendChild(btn);
-        quickListEl.appendChild(row);
-      });
-    }
-
-    // --- RECONHECIMENTO AUTOMÁTICO DO VÍDEO + TÍTULO VIA NOEMBED (SEM COTA) ---
+    // --- RECONHECIMENTO DO VÍDEO + TÍTULO VIA NOEMBED ---
     const songQueryInput = document.getElementById("song-query");
     const previewBox = document.getElementById("video-preview");
     const previewThumb = document.getElementById("preview-thumb");
@@ -403,7 +351,7 @@
         ? `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`
         : "https://www.youtube.com/";
       window.open(ytUrl, "_blank", "noopener,noreferrer");
-      showToast("Copie o link do vídeo e volte aqui para colar!");
+      showToast("Copie o link do vídeo e volte aqui!");
     });
 
     // --- MODO COMBO ---
@@ -541,8 +489,6 @@
       sendEvent({ type: "score", score, combo: mult }, `Nota ${score} enviada!${extra} ⭐`);
     });
 
-    renderQuickTabs();
-    renderQuickList();
     updateComboUI();
   </script>
 </body>
